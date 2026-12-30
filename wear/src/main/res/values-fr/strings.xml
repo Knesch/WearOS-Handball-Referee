@@ -22,4 +22,22 @@
     <string name="tile_status_running">Match en cours</string>
     <string name="tile_status_paused">Match en pause</string>
     <string name="dialog_adjust_time_title">Ajuster le temps</string>
+    <string name="state_first_half">1ère mi-temps</string>
+    <string name="state_halftime">Mi-temps</string>
+    <string name="state_second_half">2ème mi-temps</string>
+    <string name="action_start_halftime">Démarrer la mi-temps</string>
+    <string name="action_start_second_half">Démarrer 2ème mi-temps</string>
+    <string name="config_first_half">1ère mi-temps</string>
+    <string name="config_halftime">Mi-temps</string>
+    <string name="config_second_half">2ème mi-temps</string>
+    <string name="config_half_duration">Durée de mi-temps</string>
+    <string name="config_second_half_display">Affichage 2ème mi-temps</string>
+    <string name="display_0_to_30">0 à 30 min</string>
+    <string name="display_30_to_60">30 à 60 min</string>
+    <string name="custom_input">Personnalisé</string>
+    <string name="minutes_unit">min</string>
+    <string name="dialog_select_duration">Sélectionner la durée</string>
+    <string name="config_last_30_sec_warning">Alerte 30 dernières secondes</string>
+    <string name="setting_on">Actif</string>
+    <string name="setting_off">Inactif</string>
 </resources>

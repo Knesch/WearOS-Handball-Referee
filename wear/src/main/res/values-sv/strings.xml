@@ -22,4 +22,22 @@
     <string name="tile_status_running">Matchen igång</string>
     <string name="tile_status_paused">Matchen pausad</string>
     <string name="dialog_adjust_time_title">Justera tid</string>
+    <string name="state_first_half">1:a halvlek</string>
+    <string name="state_halftime">Halvtidspaus</string>
+    <string name="state_second_half">2:a halvlek</string>
+    <string name="action_start_halftime">Starta halvtidspaus</string>
+    <string name="action_start_second_half">Starta 2:a halvlek</string>
+    <string name="config_first_half">1:a halvlek</string>
+    <string name="config_halftime">Halvtidspaus</string>
+    <string name="config_second_half">2:a halvlek</string>
+    <string name="config_half_duration">Halvlekstid</string>
+    <string name="config_second_half_display">2:a halvlek visning</string>
+    <string name="display_0_to_30">0 till 30 min</string>
+    <string name="display_30_to_60">30 till 60 min</string>
+    <string name="custom_input">Anpassad</string>
+    <string name="minutes_unit">min</string>
+    <string name="dialog_select_duration">Välj varaktighet</string>
+    <string name="config_last_30_sec_warning">Sista 30 sekunderna varning</string>
+    <string name="setting_on">På</string>
+    <string name="setting_off">Av</string>
 </resources>

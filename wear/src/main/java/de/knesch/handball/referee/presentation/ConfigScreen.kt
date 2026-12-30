@@ -1,25 +1,45 @@
 package de.knesch.handball.referee.presentation
 
 import android.app.Activity
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
 import androidx.wear.compose.foundation.lazy.ScalingLazyListState
 import androidx.wear.compose.foundation.lazy.rememberScalingLazyListState
 import androidx.wear.compose.material3.Button
 import androidx.wear.compose.material3.ButtonDefaults
+import androidx.wear.compose.material3.Dialog
+import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.ListHeader
 import androidx.wear.compose.material3.MaterialTheme
+import androidx.wear.compose.material3.Picker
 import androidx.wear.compose.material3.Text
+import androidx.wear.compose.material3.rememberPickerState
 import de.knesch.handball.referee.R
+import de.knesch.handball.referee.presentation.theme.GreenRunning
+import de.knesch.handball.referee.presentation.theme.RedStop
 
 @Composable
 fun ConfigScreen(
@@ -34,6 +54,40 @@ fun ConfigScreen(
         Color.Yellow, Color.Green, Color(0xFFFFA500), // Orange
         Color(0xFF800080) // Purple
     )
+
+    var activeDialog by remember { mutableStateOf<String?>(null) }
+
+    if (activeDialog != null) {
+        val title = when (activeDialog) {
+            "half" -> stringResource(R.string.config_half_duration)
+            "halftime" -> stringResource(R.string.config_halftime)
+            else -> ""
+        }
+        val currentVal = when (activeDialog) {
+            "half" -> viewModel.halfMinutes
+            "halftime" -> viewModel.halftimeMinutes
+            else -> 30
+        }
+        val options = when (activeDialog) {
+            "halftime" -> listOf(0, 5, 10, 15)
+            else -> listOf(20, 25, 30)
+        }
+
+        DurationSelectionDialog(
+            title = title,
+            currentMinutes = currentVal,
+            presetOptions = options,
+            isHalftime = activeDialog == "halftime",
+            onDismiss = { activeDialog = null },
+            onConfirm = { minutes ->
+                when (activeDialog) {
+                    "half" -> viewModel.updateHalfMinutes(minutes)
+                    "halftime" -> viewModel.updateHalftimeMinutes(minutes)
+                }
+                activeDialog = null
+            }
+        )
+    }
 
     ScalingLazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -62,6 +116,71 @@ fun ConfigScreen(
                 onColorChange = { viewModel.colorGast = it },
                 availableColors = colors
             )
+        }
+
+        item {
+            ListHeader {
+                Text(stringResource(R.string.config_half_duration), modifier = Modifier.padding(top = 8.dp))
+            }
+        }
+
+        item {
+            Button(
+                onClick = { activeDialog = "half" },
+                modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)
+            ) {
+                Text("${stringResource(R.string.config_half_duration)}: ${viewModel.halfMinutes} ${stringResource(R.string.minutes_unit)}")
+            }
+        }
+
+        item {
+            Button(
+                onClick = { activeDialog = "halftime" },
+                modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)
+            ) {
+                val halftimeText = if (viewModel.halftimeMinutes == 0) {
+                    stringResource(R.string.setting_off)
+                } else {
+                    "${viewModel.halftimeMinutes} ${stringResource(R.string.minutes_unit)}"
+                }
+                Text("${stringResource(R.string.config_halftime)}: $halftimeText")
+            }
+        }
+
+        item {
+            ListHeader {
+                Text(stringResource(R.string.config_second_half_display), modifier = Modifier.padding(top = 8.dp))
+            }
+        }
+
+        item {
+            Button(
+                onClick = {
+                    val newMode = if (viewModel.secondHalfDisplayMode == "30_TO_60") "0_TO_30" else "30_TO_60"
+                    viewModel.updateSecondHalfDisplayMode(newMode)
+                },
+                modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
+            ) {
+                Text(
+                    if (viewModel.secondHalfDisplayMode == "30_TO_60") stringResource(R.string.display_30_to_60)
+                    else stringResource(R.string.display_0_to_30)
+                )
+            }
+        }
+
+        item {
+            Button(
+                onClick = {
+                    viewModel.updateLast30SecWarningEnabled(!viewModel.last30SecWarningEnabled)
+                },
+                modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = if (viewModel.last30SecWarningEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainer
+                )
+            ) {
+                Text("${stringResource(R.string.config_last_30_sec_warning)}: ${if (viewModel.last30SecWarningEnabled) stringResource(R.string.setting_on) else stringResource(R.string.setting_off)}")
+            }
         }
 
         item {
@@ -126,5 +245,130 @@ fun ColorSelector(
         )
     ) {
         Text("$label Trikot")
+    }
+}
+
+@Composable
+fun DurationSelectionDialog(
+    title: String,
+    currentMinutes: Int,
+    presetOptions: List<Int>,
+    isHalftime: Boolean,
+    onDismiss: () -> Unit,
+    onConfirm: (Int) -> Unit
+) {
+    var showCustomPicker by remember { mutableStateOf(false) }
+
+    if (showCustomPicker) {
+        val minuteState = rememberPickerState(
+            initialNumberOfOptions = 91,
+            initiallySelectedIndex = currentMinutes.coerceIn(0, 90)
+        )
+        Dialog(visible = true, onDismissRequest = onDismiss) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background)
+                    .padding(vertical = 12.dp, horizontal = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text(
+                    text = "$title (${stringResource(R.string.custom_input)})",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+
+                Row(
+                    modifier = Modifier.weight(1f),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Picker(
+                        state = minuteState,
+                        contentDescription = { "Minutes" },
+                        modifier = Modifier
+                            .width(60.dp)
+                            .fillMaxHeight()
+                    ) { optionIndex ->
+                        val isSelected = optionIndex == selectedOptionIndex
+                        Text(
+                            text = "%02d".format(optionIndex),
+                            style = MaterialTheme.typography.displaySmall,
+                            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+                        )
+                    }
+                    Text(
+                        text = " ${stringResource(R.string.minutes_unit)}",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Button(
+                        onClick = { showCustomPicker = false },
+                        colors = ButtonDefaults.buttonColors(containerColor = RedStop, contentColor = Color.White)
+                    ) {
+                        Icon(imageVector = Icons.Default.Close, contentDescription = "Back")
+                    }
+                    Button(
+                        onClick = { onConfirm(minuteState.selectedOptionIndex) },
+                        colors = ButtonDefaults.buttonColors(containerColor = GreenRunning, contentColor = Color.White)
+                    ) {
+                        Icon(imageVector = Icons.Default.Check, contentDescription = "Confirm")
+                    }
+                }
+            }
+        }
+    } else {
+        Dialog(visible = true, onDismissRequest = onDismiss) {
+            ScalingLazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background)
+                    .padding(8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                item {
+                    ListHeader {
+                        Text(title, style = MaterialTheme.typography.titleSmall)
+                    }
+                }
+                items(presetOptions.size) { index ->
+                    val opt = presetOptions[index]
+                    val label = if (isHalftime && opt == 0) {
+                        stringResource(R.string.setting_off)
+                    } else {
+                        "$opt ${stringResource(R.string.minutes_unit)}"
+                    }
+                    Button(
+                        onClick = { onConfirm(opt) },
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (opt == currentMinutes) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainer
+                        )
+                    ) {
+                        Text(label)
+                    }
+                }
+                item {
+                    Button(
+                        onClick = { showCustomPicker = true },
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
+                    ) {
+                        Text(stringResource(R.string.custom_input))
+                    }
+                }
+            }
+        }
     }
 }

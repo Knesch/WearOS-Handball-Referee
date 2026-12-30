@@ -22,4 +22,22 @@
     <string name="tile_status_running">Game running</string>
     <string name="tile_status_paused">Game paused</string>
     <string name="dialog_adjust_time_title">Adjust time</string>
+    <string name="state_first_half">1st Half</string>
+    <string name="state_halftime">Half-time Break</string>
+    <string name="state_second_half">2nd Half</string>
+    <string name="action_start_halftime">Start Half-time Break</string>
+    <string name="action_start_second_half">Start 2nd Half</string>
+    <string name="config_first_half">1st Half</string>
+    <string name="config_halftime">Half-time Break</string>
+    <string name="config_second_half">2nd Half</string>
+    <string name="config_half_duration">Half Duration</string>
+    <string name="config_second_half_display">2nd Half Display</string>
+    <string name="display_0_to_30">0 to 30 min</string>
+    <string name="display_30_to_60">30 to 60 min</string>
+    <string name="custom_input">Custom Input</string>
+    <string name="minutes_unit">min</string>
+    <string name="dialog_select_duration">Select Duration</string>
+    <string name="config_last_30_sec_warning">Last 30-Second Warning</string>
+    <string name="setting_on">On</string>
+    <string name="setting_off">Off</string>
 </resources>

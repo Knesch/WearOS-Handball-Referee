@@ -22,4 +22,22 @@
     <string name="tile_status_running">Kamp kører</string>
     <string name="tile_status_paused">Kamp sat på pause</string>
     <string name="dialog_adjust_time_title">Juster tid</string>
+    <string name="state_first_half">1. halvleg</string>
+    <string name="state_halftime">Halvlegspause</string>
+    <string name="state_second_half">2. halvleg</string>
+    <string name="action_start_halftime">Start halvlegspause</string>
+    <string name="action_start_second_half">Start 2. halvleg</string>
+    <string name="config_first_half">1. halvleg</string>
+    <string name="config_halftime">Halvlegspause</string>
+    <string name="config_second_half">2. halvleg</string>
+    <string name="config_half_duration">Halvlegslængde</string>
+    <string name="config_second_half_display">2. halvleg visning</string>
+    <string name="display_0_to_30">0 til 30 min</string>
+    <string name="display_30_to_60">30 til 60 min</string>
+    <string name="custom_input">Brugerdefineret</string>
+    <string name="minutes_unit">min</string>
+    <string name="dialog_select_duration">Vælg varighed</string>
+    <string name="config_last_30_sec_warning">Sidste 30-sekunders advarsel</string>
+    <string name="setting_on">Til</string>
+    <string name="setting_off">Fra</string>
 </resources>

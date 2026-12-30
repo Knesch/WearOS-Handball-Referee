@@ -47,6 +47,7 @@ import de.knesch.handball.referee.R
 import de.knesch.handball.referee.presentation.theme.AmberHalftime
 import de.knesch.handball.referee.presentation.theme.GreenRunning
 import de.knesch.handball.referee.presentation.theme.RedStop
+import de.knesch.handball.referee.service.MatchState
 
 @Composable
 fun MatchScreen(
@@ -112,16 +113,31 @@ fun MatchScreen(
                 Text(stringResource(R.string.action_back))
             }
         }
-        item {
-            Button(
-                onClick = {
-                    viewModel.halftime()
-                    showMenu = false
-                },
-                modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(containerColor = AmberHalftime)
-            ) {
-                Text(stringResource(R.string.action_halftime))
+        if (viewModel.matchState == MatchState.FIRST_HALF) {
+            item {
+                Button(
+                    onClick = {
+                        viewModel.startHalftime()
+                        showMenu = false
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.buttonColors(containerColor = AmberHalftime)
+                ) {
+                    Text(stringResource(R.string.action_start_halftime))
+                }
+            }
+        } else if (viewModel.matchState == MatchState.HALF_TIME) {
+            item {
+                Button(
+                    onClick = {
+                        viewModel.startSecondHalf()
+                        showMenu = false
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
+                ) {
+                    Text(stringResource(R.string.action_start_second_half))
+                }
             }
         }
         item {
@@ -158,6 +174,25 @@ fun MatchScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
+        // State Header
+        item {
+            val stateText = when (viewModel.matchState) {
+                MatchState.FIRST_HALF -> stringResource(R.string.state_first_half)
+                MatchState.HALF_TIME -> stringResource(R.string.state_halftime)
+                MatchState.SECOND_HALF -> stringResource(R.string.state_second_half)
+            }
+            Text(
+                text = stateText,
+                style = MaterialTheme.typography.labelSmall,
+                color = when (viewModel.matchState) {
+                    MatchState.FIRST_HALF -> MaterialTheme.colorScheme.primary
+                    MatchState.HALF_TIME -> AmberHalftime
+                    MatchState.SECOND_HALF -> MaterialTheme.colorScheme.secondary
+                },
+                modifier = Modifier.padding(top = 4.dp)
+            )
+        }
+
         // Stopwatch Display
         item {
             val minutes = (viewModel.elapsedMillis / 1000) / 60
@@ -167,7 +202,7 @@ fun MatchScreen(
                 style = MaterialTheme.typography.displayMedium,
                 color = if (viewModel.isRunning) GreenRunning else Color.White,
                 modifier = Modifier
-                    .padding(top = 12.dp)
+                    .padding(top = 2.dp)
                     .pointerInput(Unit) {
                         detectTapGestures(
                             onTap = {
@@ -235,7 +270,7 @@ fun MatchScreen(
         item {
             Button(
                 onClick = { showMenu = true },
-                modifier = Modifier.padding(top = 8.dp)
+                modifier = Modifier.padding(top = 4.dp)
             ) {
                 Text(stringResource(R.string.menu_title))
             }
@@ -252,11 +287,11 @@ fun TimeAdjustDialog(
 ) {
     if (!visible) return
 
-    val initialMinutes = ((initialElapsedMillis / 1000) / 60).toInt().coerceIn(0, 30)
+    val initialMinutes = ((initialElapsedMillis / 1000) / 60).toInt().coerceIn(0, 90)
     val initialSeconds = ((initialElapsedMillis / 1000) % 60).toInt().coerceIn(0, 59)
 
     val minuteState = rememberPickerState(
-        initialNumberOfOptions = 31,
+        initialNumberOfOptions = 91,
         initiallySelectedIndex = initialMinutes
     )
     val secondState = rememberPickerState(

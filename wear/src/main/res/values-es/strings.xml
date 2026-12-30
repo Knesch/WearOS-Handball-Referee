@@ -22,4 +22,22 @@
     <string name="tile_status_running">Partido en curso</string>
     <string name="tile_status_paused">Partido pausado</string>
     <string name="dialog_adjust_time_title">Ajustar tiempo</string>
+    <string name="state_first_half">1.ª parte</string>
+    <string name="state_halftime">Descanso</string>
+    <string name="state_second_half">2.ª parte</string>
+    <string name="action_start_halftime">Iniciar descanso</string>
+    <string name="action_start_second_half">Iniciar 2.ª parte</string>
+    <string name="config_first_half">1.ª parte</string>
+    <string name="config_halftime">Descanso</string>
+    <string name="config_second_half">2.ª parte</string>
+    <string name="config_half_duration">Duración de parte</string>
+    <string name="config_second_half_display">Visualización 2.ª parte</string>
+    <string name="display_0_to_30">0 a 30 min</string>
+    <string name="display_30_to_60">30 a 60 min</string>
+    <string name="custom_input">Personalizado</string>
+    <string name="minutes_unit">min</string>
+    <string name="dialog_select_duration">Seleccionar duración</string>
+    <string name="config_last_30_sec_warning">Aviso últimos 30 segundos</string>
+    <string name="setting_on">Activado</string>
+    <string name="setting_off">Desactivado</string>
 </resources>

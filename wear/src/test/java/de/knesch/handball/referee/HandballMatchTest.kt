@@ -77,4 +77,41 @@ class HandballMatchTest {
         assertEquals(1, match.goalsHomeTeam)
         assertEquals(0L, match.stopWatch.getTimeElapsed())
     }
+
+    @Test
+    fun halftimeStopWatch_sets_time_to_30_minutes() {
+        match.increaseGoalsHomeTeam()
+        match.stopWatch.start()
+
+        match.halftimeStopWatch()
+
+        assertEquals(1, match.goalsHomeTeam)
+        assertEquals(1800000L, match.stopWatch.getTimeElapsed())
+    }
+
+    @Test
+    fun startHalftime_sets_state_to_half_time_and_locks_time() {
+        val firstHalfDuration = 30 * 60 * 1000L
+        match.startHalftime(firstHalfDuration)
+        assertEquals(de.knesch.handball.referee.service.MatchState.HALF_TIME, match.matchState)
+        assertEquals(firstHalfDuration, match.stopWatch.getTimeElapsed())
+    }
+
+    @Test
+    fun startSecondHalf_with_0_to_30_resets_time() {
+        val firstHalfDuration = 30 * 60 * 1000L
+        match.startHalftime(firstHalfDuration)
+        match.startSecondHalf("0_TO_30", firstHalfDuration)
+        assertEquals(de.knesch.handball.referee.service.MatchState.SECOND_HALF, match.matchState)
+        assertEquals(0L, match.stopWatch.getTimeElapsed())
+    }
+
+    @Test
+    fun startSecondHalf_with_30_to_60_keeps_offset_time() {
+        val firstHalfDuration = 30 * 60 * 1000L
+        match.startHalftime(firstHalfDuration)
+        match.startSecondHalf("30_TO_60", firstHalfDuration)
+        assertEquals(de.knesch.handball.referee.service.MatchState.SECOND_HALF, match.matchState)
+        assertEquals(firstHalfDuration, match.stopWatch.getTimeElapsed())
+    }
 }

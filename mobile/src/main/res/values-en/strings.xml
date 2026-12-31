@@ -1,5 +1,5 @@
 <resources>
-    <string name="install_on_watch">Install on smartwatch</string>
+    <string name="install_on_watch">Install on Smartwatch</string>
     <string name="no_watches_found">No connected watches found.</string>
     <string name="refresh_list">Refresh list</string>
     <string name="app_installed">Installed</string>
@@ -9,4 +9,20 @@
     <string name="language_english">English</string>
     <string name="search_again">Search again</string>
     <string name="installed_desc">Installed</string>
+    <string name="sync_to_watch">Sync settings to watch</string>
+    <string name="sync_success">Successfully synced to watch!</string>
+    <string name="sync_failed">No connected watch found or sync failed.</string>
+    <string name="config_tab">Configuration</string>
+    <string name="status_tab">Devices</string>
+    <string name="config_half_duration">Half Duration</string>
+    <string name="config_halftime">Half-time Break</string>
+    <string name="config_second_half_display">2nd Half Display</string>
+    <string name="config_last_30_sec_warning">Last 30-Second Warning</string>
+    <string name="display_0_to_30">0 to 30 min</string>
+    <string name="display_30_to_60">30 to 60 min</string>
+    <string name="setting_on">On</string>
+    <string name="setting_off">Off</string>
+    <string name="minutes_unit">min</string>
+    <string name="team_home_jersey">Home Jersey</string>
+    <string name="team_guest_jersey">Guest Jersey</string>
 </resources>

@@ -7,6 +7,22 @@
     <string name="choose_language">Velg språk</string>
     <string name="language_german">Tysk</string>
     <string name="language_english">Engelsk</string>
-    <string name="search_again">Søk igjen</string>
+    <string name="search_again">Søk på nytt</string>
     <string name="installed_desc">Installert</string>
+    <string name="sync_to_watch">Synkroniser innstillinger til klokke</string>
+    <string name="sync_success">Synkronisert til klokken!</string>
+    <string name="sync_failed">Ingen tilkoblet klokke funnet eller synkronisering mislyktes.</string>
+    <string name="config_tab">Konfigurasjon</string>
+    <string name="status_tab">Enheter</string>
+    <string name="config_half_duration">Omgangsvarighet</string>
+    <string name="config_halftime">Pause</string>
+    <string name="config_second_half_display">2. omgang visning</string>
+    <string name="config_last_30_sec_warning">Siste 30 sekunder advarsel</string>
+    <string name="display_0_to_30">0 til 30 min</string>
+    <string name="display_30_to_60">30 til 60 min</string>
+    <string name="setting_on">På</string>
+    <string name="setting_off">Av</string>
+    <string name="minutes_unit">min</string>
+    <string name="team_home_jersey">Hjemmedrakt</string>
+    <string name="team_guest_jersey">Bortedrakt</string>
 </resources>

@@ -22,4 +22,23 @@
     <string name="tile_status_running">Spiel läuft</string>
     <string name="tile_status_paused">Spiel pausiert</string>
     <string name="dialog_adjust_time_title">Zeit korrigieren</string>
+    <string name="state_first_half">1. Halbzeit</string>
+    <string name="state_halftime">Halbzeitpause</string>
+    <string name="state_second_half">2. Halbzeit</string>
+    <string name="action_start_halftime">Halbzeitpause starten</string>
+    <string name="action_start_second_half">2. Halbzeit starten</string>
+    <string name="config_first_half">1. Halbzeit</string>
+    <string name="config_halftime">Halbzeitpause</string>
+    <string name="config_second_half">2. Halbzeit</string>
+    <string name="config_half_duration">Halbzeit-Dauer</string>
+    <string name="config_second_half_display">2. Halbzeit Anzeige</string>
+    <string name="display_0_to_30">0 bis 30 Min</string>
+    <string name="display_30_to_60">30 bis 60 Min</string>
+    <string name="custom_input">Freie Eingabe</string>
+    <string name="minutes_unit">Min</string>
+    <string name="dialog_select_duration">Dauer wählen</string>
+    <string name="config_last_30_sec_warning">Letzte 30-Sekunden Warnung</string>
+    <string name="setting_on">An</string>
+    <string name="setting_off">Aus</string>
+    <string name="dialog_state_select_title">Spielstatus korrigieren</string>
 </resources>

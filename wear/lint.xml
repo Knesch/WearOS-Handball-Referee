@@ -4,4 +4,9 @@
     <issue id="IconLocation">
         <!-- Files moved to :shared -->
     </issue>
+    <issue id="UnusedResources">
+        <ignore path="src/main/res/drawable-nodpi/app_preview.png" />
+        <ignore path="src/main/res/drawable-nodpi/tile_preview.png" />
+        <ignore path="src/main/res/mipmap-anydpi/ic_launcher.xml" />
+    </issue>
 </lint>

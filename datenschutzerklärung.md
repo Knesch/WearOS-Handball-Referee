@@ -19,10 +19,7 @@ Die App wurde mit dem Fokus auf Datensparsamkeit entwickelt:
 
 * **Keine personenbezogenen Daten auf Servern:** Die App erhebt, speichert oder überträgt keine
   personenbezogenen Daten (wie Namen oder E-Mail-Adressen) an externe Server.
-* **Datenaustausch zwischen Geräten:** Zur Funktionalität der App werden technische Informationen
-  (wie die Installations-ID der App und Gerätenamen) zwischen Ihrem Smartphone und Ihrer
-  gekoppelten Smartwatch über die Google Play Dienste übertragen. Dies dient ausschließlich dazu,
-  den Installationsstatus zu prüfen und die App-Funktionen auf beiden Geräten zu synchronisieren.
+* **Datenaustausch zwischen Geräten:** Zur Funktionalität der App werden technische Informationen, der Installationsstatus sowie **Spieleinstellungen und Konfigurationen** (wie Spielzeiten und Trikotfarben) zwischen Ihrem Smartphone und Ihrer gekoppelten Smartwatch über die Google Play Dienste (Wearable API) übertragen. Dies dient ausschließlich dazu, die App-Funktionen und Einstellungen auf beiden Geräten zu synchronisieren.
 * **Lokale Speicherung:** Einstellungen und Spieldaten (Spielstand, Zeit) werden ausschließlich
   lokal auf Ihren Geräten gespeichert.
 * **Keine Analysetools:** Es kommen keine Analyse- oder Tracking-Tools (wie Google Analytics,
@@ -37,19 +34,19 @@ Die App fordert lediglich Berechtigungen an, die für die Kernfunktion technisch
 * **Wake Lock (Always-On Display):** Damit das Display auf der Smartwatch während des Spiels aktiv bleibt (sofern im Menü ausgewählt).
 * **Vordergrunddienst (Ongoing Activity):** Ermöglicht die Fortführung der Zeitnahme und den schnellen Zugriff auf das Spiel, wenn die App in den Hintergrund tritt.
 * **Benachrichtigungen:** Erforderlich für die Anzeige der Ongoing Activity auf dem Zifferblatt und im System.
-* **Kommunikation mit gekoppelten Geräten:** Zur Synchronisation zwischen Smartphone und Uhr über die Google Play Dienste.
+* **Kommunikation mit gekoppelten Geräten:** Zur Synchronisation zwischen Smartphone und Uhr (inkl. Einstellungen und Spielkonfiguration) über die Google Play Dienste.
 
 ## 4. Dienste von Drittanbietern
 
-Die App nutzt die **Google Play Dienste** (Wearable API), um die Kommunikation zwischen Smartphone
+Die App nutzt die **Google Play Dienste** (Wearable API), um die Kommunikation und Konfigurationssynchronisation zwischen Smartphone
 und Smartwatch zu ermöglichen. Dabei können technische Daten durch Google verarbeitet werden, um
 die Zustellung von Nachrichten und die Gerätekopplung sicherzustellen. Weitere Informationen finden Sie in der
 [Datenschutzerklärung von Google](https://policies.google.com/privacy).
 
 ## 5. Hosting auf GitHub
 
-Diese Datenschutzerklärung wird auf GitHub gehostet. Beim Aufruf der Seite werden durch GitHub (
-GitHub Inc., USA) ggf. Server-Logfiles erhoben (IP-Adresse, Datum/Uhrzeit). Dies liegt außerhalb des
+Diese Datenschutzerklärung wird auf GitHub gehostet. GitHub (
+GitHub Inc., USA) erhebt u. U. Server-Logfiles (IP-Adresse, Datum/Uhrzeit). Dies liegt außerhalb des
 direkten Einflussbereichs dieser App. Weitere Informationen finden Sie in
 der [Datenschutzerklärung von GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement).
 
@@ -66,7 +63,7 @@ Ich behalte mir vor, diese Datenschutzerklärung anzupassen, damit sie stets den
 rechtlichen Anforderungen entspricht oder um Änderungen der Funktionen in der Datenschutzerklärung
 umzusetzen.
 
-Stand: 09.02.2025
+Stand: 31.12.2026
 
 ---
 
@@ -90,10 +87,7 @@ The app was developed with a focus on data parsimony:
 
 * **No personal data on servers:** The app does not collect, store, or transmit any
   personal data (such as names or email addresses) to external servers.
-* **Data exchange between devices:** For the functionality of the app, technical information
-  (such as the app installation ID and device names) is transmitted between your smartphone and your
-  paired smartwatch via Google Play services. This serves exclusively to
-  check the installation status and synchronize app functions on both devices.
+* **Data exchange between devices:** For the functionality of the app, technical information, installation status, as well as **game settings and configurations** (such as match durations and jersey colors) are transmitted between your smartphone and your paired smartwatch via Google Play services (Wearable API). This serves exclusively to synchronize app functions and settings across both devices.
 * **Local storage:** Settings and game data (score, time) are stored exclusively
   locally on your devices.
 * **No analysis tools:** No analysis or tracking tools (such as Google Analytics,
@@ -108,18 +102,18 @@ The app only requests permissions that are technically necessary for its core fu
 * **Wake Lock (Always-On Display):** To keep the display on the smartwatch active during the game (if selected in the menu).
 * **Foreground Service (Ongoing Activity):** Allows timing to continue and provides quick access to the game when the app moves to the background.
 * **Notifications:** Required to display the Ongoing Activity on the watch face and in the system.
-* **Communication with paired devices:** For synchronization between smartphone and watch via Google Play services.
+* **Communication with paired devices:** For synchronization between smartphone and watch (including settings and game configuration) via Google Play services.
 
 ## 4. Third-Party Services
 
-The app uses **Google Play services** (Wearable API) to enable communication between smartphone
+The app uses **Google Play services** (Wearable API) to enable communication and configuration synchronization between smartphone
 and smartwatch. In this context, technical data may be processed by Google to
 ensure the delivery of messages and device pairing. Further information can be found in
 [Google's Privacy Policy](https://policies.google.com/privacy).
 
 ## 5. Hosting on GitHub
 
-This privacy policy is hosted on GitHub. When accessing the page, GitHub (
+This privacy policy is hosted on GitHub. GitHub (
 GitHub Inc., USA) may collect server log files (IP address, date/time). This is outside the
 direct influence of this app. Further information can be found in
 the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement).
@@ -133,4 +127,4 @@ Since no personal data is stored on my servers, most requests for information or
 I reserve the right to adapt this privacy policy so that it always complies with the current
 legal requirements or to implement changes to functions in the privacy policy.
 
-Last updated: 09.02.2025
+Last updated: 31.12.2026

@@ -9,4 +9,20 @@
     <string name="language_english">Angielski</string>
     <string name="search_again">Szukaj ponownie</string>
     <string name="installed_desc">Zainstalowano</string>
+    <string name="sync_to_watch">Synchronizuj ustawienia z zegarkiem</string>
+    <string name="sync_success">Pomyślnie zsynchronizowano z zegarkiem!</string>
+    <string name="sync_failed">Nie znaleziono połączonego zegarka lub błąd synchronizacji.</string>
+    <string name="config_tab">Konfiguracja</string>
+    <string name="status_tab">Urządzenia</string>
+    <string name="config_half_duration">Czas połowy</string>
+    <string name="config_halftime">Przerwa</string>
+    <string name="config_second_half_display">Wyświetlanie 2. połowy</string>
+    <string name="config_last_30_sec_warning">Ostrzeżenie o ostatnich 30 sekundach</string>
+    <string name="display_0_to_30">0 do 30 min</string>
+    <string name="display_30_to_60">30 do 60 min</string>
+    <string name="setting_on">Włączone</string>
+    <string name="setting_off">Wyłączone</string>
+    <string name="minutes_unit">min</string>
+    <string name="team_home_jersey">Koszulka gospodarzy</string>
+    <string name="team_guest_jersey">Koszulka gości</string>
 </resources>

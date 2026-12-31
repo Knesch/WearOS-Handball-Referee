@@ -1,5 +1,5 @@
 <resources>
-    <string name="install_on_watch">Instalar en el reloj inteligente</string>
+    <string name="install_on_watch">Instalar en reloj inteligente</string>
     <string name="no_watches_found">No se encontraron relojes conectados.</string>
     <string name="refresh_list">Actualizar lista</string>
     <string name="app_installed">Instalado</string>
@@ -9,4 +9,20 @@
     <string name="language_english">Inglés</string>
     <string name="search_again">Buscar de nuevo</string>
     <string name="installed_desc">Instalado</string>
+    <string name="sync_to_watch">Sincronizar ajustes con el reloj</string>
+    <string name="sync_success">¡Sincronizado con el reloj!</string>
+    <string name="sync_failed">No se encontró reloj conectado o error de sincronización.</string>
+    <string name="config_tab">Configuración</string>
+    <string name="status_tab">Dispositivos</string>
+    <string name="config_half_duration">Duración de parte</string>
+    <string name="config_halftime">Descanso</string>
+    <string name="config_second_half_display">Visualización 2.ª parte</string>
+    <string name="config_last_30_sec_warning">Aviso últimos 30 segundos</string>
+    <string name="display_0_to_30">0 a 30 min</string>
+    <string name="display_30_to_60">30 a 60 min</string>
+    <string name="setting_on">Activado</string>
+    <string name="setting_off">Desactivado</string>
+    <string name="minutes_unit">min</string>
+    <string name="team_home_jersey">Camiseta local</string>
+    <string name="team_guest_jersey">Camiseta visitante</string>
 </resources>

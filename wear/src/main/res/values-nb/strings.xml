@@ -22,4 +22,23 @@
     <string name="tile_status_running">Kamp pågår</string>
     <string name="tile_status_paused">Kamp pauset</string>
     <string name="dialog_adjust_time_title">Juster tid</string>
+    <string name="state_first_half">1. omgang</string>
+    <string name="state_halftime">Pause</string>
+    <string name="state_second_half">2. omgang</string>
+    <string name="action_start_halftime">Start pause</string>
+    <string name="action_start_second_half">Start 2. omgang</string>
+    <string name="config_first_half">1. omgang</string>
+    <string name="config_halftime">Pause</string>
+    <string name="config_second_half">2. omgang</string>
+    <string name="config_half_duration">Omgangsvarighet</string>
+    <string name="config_second_half_display">2. omgang visning</string>
+    <string name="display_0_to_30">0 til 30 min</string>
+    <string name="display_30_to_60">30 til 60 min</string>
+    <string name="custom_input">Egendefinert</string>
+    <string name="minutes_unit">min</string>
+    <string name="dialog_select_duration">Velg varighet</string>
+    <string name="config_last_30_sec_warning">Siste 30 sekunder advarsel</string>
+    <string name="setting_on">På</string>
+    <string name="setting_off">Av</string>
+    <string name="dialog_state_select_title">Korriger kampstatus</string>
 </resources>

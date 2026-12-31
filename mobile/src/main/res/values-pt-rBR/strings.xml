@@ -9,4 +9,20 @@
     <string name="language_english">Inglês</string>
     <string name="search_again">Pesquisar novamente</string>
     <string name="installed_desc">Instalado</string>
+    <string name="sync_to_watch">Sincronizar configurações com o relógio</string>
+    <string name="sync_success">Sincronizado com sucesso com o relógio!</string>
+    <string name="sync_failed">Nenhum relógio conectado encontrado ou falha na sincronização.</string>
+    <string name="config_tab">Configuração</string>
+    <string name="status_tab">Dispositivos</string>
+    <string name="config_half_duration">Duração do tempo</string>
+    <string name="config_halftime">Intervalo</string>
+    <string name="config_second_half_display">Exibição do 2º tempo</string>
+    <string name="config_last_30_sec_warning">Aviso últimos 30 segundos</string>
+    <string name="display_0_to_30">0 a 30 min</string>
+    <string name="display_30_to_60">30 a 60 min</string>
+    <string name="setting_on">Ligado</string>
+    <string name="setting_off">Desligado</string>
+    <string name="minutes_unit">min</string>
+    <string name="team_home_jersey">Uniforme casa</string>
+    <string name="team_guest_jersey">Uniforme visitante</string>
 </resources>

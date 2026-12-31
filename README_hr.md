@@ -11,18 +11,16 @@ Ova aplikacija služi za brojanje golova i mjerenje vremena na Wear OS satovima.
     * **1. poluvrijeme**: Podesivo trajanje (20, 25, 30 minuta ili prilagođeni unos).
     * **Poluvrijeme (pauza)**: Podesivo trajanje (10 minuta, prilagođeno ili "Isključeno" za izravan prelazak na 2. poluvrijeme).
     * **2. poluvrijeme**: Automatski ili ručni prijelaz.
-* **Prikaz 2. poluvremena**: Konfigurabilno (0 do 30 min ili 30 do 60 min).
+* **Korekcija faze**: Dugo držanje indikatora stanja otvara izbornik za ispravak faze utakmice.
+* **Prikaz 2. poluvremena**: Konfigurabilno (0 do 30 min ili dinamički X do 2X min).
 * **Upozorenje zadnjih 30 sekundi**: Prepoznatljiva vibracijska alarmi 30 sekundi prije kraja 2. poluvremena (uključivo/isključivo, zadano: Uključeno).
 * **Praćenje golova**: Dodir za dodavanje gola (+1), dugo držanje za ispravak (-1).
-* **Jezici**: Podržava njemački, engleski, danski, švedski, norveški, francuski, španjolski, poljski, hrvatski i portugalski.
+* **Jezici**: Podržava 10 jezika s automatskim prepoznavanjem jezika sustava.
 
 ## Značajke (Companion App - Smartphone)
 
 * **Upravljanje uređajima**: Automatsko prepoznavanje povezanih Wear OS satova.
-* **Pomoćnik za instalaciju**: Provjerava je li Wear OS aplikacija instalirana na satu i nudi izravnu vezu na Play Store.
-* **Moderni dizajn**: Koristi edge-to-edge izgled za optimalno korištenje zaslona.
-* **Podrška za tamni način rada**: Aplikacija se automatski prilagođava postavkama sustava pametnog telefona (Svijetlo/Tamno).
-* **Dinamička boja**: Podržava Material You (Android 12+) za usklađenu shemu boja.
+* **Sinkronizacija postavki**: Prijenos svih postavki s telefona na sat.
 
 ## Upravljanje (Wear OS)
 
@@ -31,6 +29,7 @@ Ova aplikacija služi za brojanje golova i mjerenje vremena na Wear OS satovima.
 | **Dodir na vrijeme** | Pokreni / Zaustavi sat |
 | **Tipke glasnoće** | Pokreni / Zaustavi sat |
 | **Dugo držanje vremena** | Otvori prilagodbu vremena |
+| **Dugo držanje statusa** | Ispravi status utakmice |
 | **Dodir na polovicu** | Dodaj gol (+1) |
 | **Dugo držanje polovice** | Oduzmi gol (-1) |
 | **Izbornik -> Sljedeća faza** | Prijelaz na pauzu / 2. poluvrijeme |

@@ -40,4 +40,5 @@
     <string name="config_last_30_sec_warning">Sidste 30-sekunders advarsel</string>
     <string name="setting_on">Til</string>
     <string name="setting_off">Fra</string>
+    <string name="dialog_state_select_title">Ret kampstatus</string>
 </resources>

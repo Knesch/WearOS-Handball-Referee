@@ -40,4 +40,5 @@
     <string name="config_last_30_sec_warning">Last 30-Second Warning</string>
     <string name="setting_on">On</string>
     <string name="setting_off">Off</string>
+    <string name="dialog_state_select_title">Correct Match State</string>
 </resources>

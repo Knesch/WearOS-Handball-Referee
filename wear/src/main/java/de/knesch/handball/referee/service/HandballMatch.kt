@@ -14,7 +14,6 @@ class HandballMatch {
         private set
 
     var matchState = MatchState.FIRST_HALF
-        private set
 
     val stopWatch = StopWatch()
     val breakStopWatch = StopWatch()

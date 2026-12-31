@@ -9,4 +9,20 @@
     <string name="language_english">Engelsk</string>
     <string name="search_again">Søg igen</string>
     <string name="installed_desc">Installeret</string>
+    <string name="sync_to_watch">Synkroniser indstillinger til ur</string>
+    <string name="sync_success">Synkroniseret til ur!</string>
+    <string name="sync_failed">Ingen tilsluttet ur fundet eller synkronisering mislykkedes.</string>
+    <string name="config_tab">Konfiguration</string>
+    <string name="status_tab">Enheder</string>
+    <string name="config_half_duration">Halvlegslængde</string>
+    <string name="config_halftime">Halvlegspause</string>
+    <string name="config_second_half_display">2. halvleg visning</string>
+    <string name="config_last_30_sec_warning">Sidste 30-sekunders advarsel</string>
+    <string name="display_0_to_30">0 til 30 min</string>
+    <string name="display_30_to_60">30 til 60 min</string>
+    <string name="setting_on">Til</string>
+    <string name="setting_off">Fra</string>
+    <string name="minutes_unit">min</string>
+    <string name="team_home_jersey">Hjemme trøje</string>
+    <string name="team_guest_jersey">Ude trøje</string>
 </resources>

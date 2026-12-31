@@ -40,4 +40,5 @@
     <string name="config_last_30_sec_warning">Letzte 30-Sekunden Warnung</string>
     <string name="setting_on">An</string>
     <string name="setting_off">Aus</string>
+    <string name="dialog_state_select_title">Spielstatus korrigieren</string>
 </resources>

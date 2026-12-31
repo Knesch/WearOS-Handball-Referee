@@ -40,4 +40,5 @@
     <string name="config_last_30_sec_warning">Upozorenje zadnjih 30 sekundi</string>
     <string name="setting_on">Uključeno</string>
     <string name="setting_off">Isključeno</string>
+    <string name="dialog_state_select_title">Ispravi status utakmice</string>
 </resources>

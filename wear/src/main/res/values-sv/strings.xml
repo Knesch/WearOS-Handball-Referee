@@ -40,4 +40,5 @@
     <string name="config_last_30_sec_warning">Sista 30 sekunderna varning</string>
     <string name="setting_on">På</string>
     <string name="setting_off">Av</string>
+    <string name="dialog_state_select_title">Korrigera matchstatus</string>
 </resources>

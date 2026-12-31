@@ -40,4 +40,5 @@
     <string name="config_last_30_sec_warning">Siste 30 sekunder advarsel</string>
     <string name="setting_on">På</string>
     <string name="setting_off">Av</string>
+    <string name="dialog_state_select_title">Korriger kampstatus</string>
 </resources>

@@ -3,6 +3,7 @@ package de.knesch.handball.referee.presentation
 import android.app.Activity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -163,8 +164,8 @@ fun ConfigScreen(
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
             ) {
                 Text(
-                    if (viewModel.secondHalfDisplayMode == "30_TO_60") stringResource(R.string.display_30_to_60)
-                    else stringResource(R.string.display_0_to_30)
+                    if (viewModel.secondHalfDisplayMode == "30_TO_60") "${viewModel.halfMinutes} bis ${viewModel.halfMinutes * 2} ${stringResource(R.string.minutes_unit)}"
+                    else "0 bis ${viewModel.halfMinutes} ${stringResource(R.string.minutes_unit)}"
                 )
             }
         }
@@ -276,7 +277,7 @@ fun DurationSelectionDialog(
                 Text(
                     text = "$title (${stringResource(R.string.custom_input)})",
                     style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = Color.White,
                     modifier = Modifier.padding(top = 4.dp)
                 )
 
@@ -289,21 +290,32 @@ fun DurationSelectionDialog(
                         state = minuteState,
                         contentDescription = { "Minutes" },
                         modifier = Modifier
-                            .width(60.dp)
+                            .width(80.dp)
                             .fillMaxHeight()
                     ) { optionIndex ->
                         val isSelected = optionIndex == selectedOptionIndex
-                        Text(
-                            text = "%02d".format(optionIndex),
-                            style = MaterialTheme.typography.displaySmall,
-                            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
-                        )
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(vertical = 4.dp, horizontal = 8.dp)
+                                .background(
+                                    color = if (isSelected) MaterialTheme.colorScheme.primary else Color.DarkGray,
+                                    shape = MaterialTheme.shapes.small
+                                ),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "%02d".format(optionIndex),
+                                style = MaterialTheme.typography.displaySmall,
+                                color = Color.White,
+                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+                            )
+                        }
                     }
                     Text(
                         text = " ${stringResource(R.string.minutes_unit)}",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface
+                        color = Color.White
                     )
                 }
 
@@ -339,7 +351,7 @@ fun DurationSelectionDialog(
             ) {
                 item {
                     ListHeader {
-                        Text(title, style = MaterialTheme.typography.titleSmall)
+                        Text(title, style = MaterialTheme.typography.titleSmall, color = Color.White)
                     }
                 }
                 items(presetOptions.size) { index ->
@@ -353,17 +365,18 @@ fun DurationSelectionDialog(
                         onClick = { onConfirm(opt) },
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = if (opt == currentMinutes) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainer
+                            containerColor = if (opt == currentMinutes) MaterialTheme.colorScheme.primary else Color.DarkGray,
+                            contentColor = Color.White
                         )
                     ) {
-                        Text(label)
+                        Text(label, fontWeight = if (opt == currentMinutes) FontWeight.Bold else FontWeight.Normal)
                     }
                 }
                 item {
                     Button(
                         onClick = { showCustomPicker = true },
                         modifier = Modifier.fillMaxWidth(),
-                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary, contentColor = Color.White)
                     ) {
                         Text(stringResource(R.string.custom_input))
                     }

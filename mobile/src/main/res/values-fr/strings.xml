@@ -1,5 +1,5 @@
 <resources>
-    <string name="install_on_watch">Installer sur la montre</string>
+    <string name="install_on_watch">Installer sur la montre connectée</string>
     <string name="no_watches_found">Aucune montre connectée trouvée.</string>
     <string name="refresh_list">Actualiser la liste</string>
     <string name="app_installed">Installé</string>
@@ -9,4 +9,20 @@
     <string name="language_english">Anglais</string>
     <string name="search_again">Rechercher à nouveau</string>
     <string name="installed_desc">Installé</string>
+    <string name="sync_to_watch">Synchroniser les réglages avec la montre</string>
+    <string name="sync_success">Synchronisé avec succès !</string>
+    <string name="sync_failed">Aucune montre connectée ou échec de synchronisation.</string>
+    <string name="config_tab">Configuration</string>
+    <string name="status_tab">Appareils</string>
+    <string name="config_half_duration">Durée de mi-temps</string>
+    <string name="config_halftime">Mi-temps</string>
+    <string name="config_second_half_display">Affichage 2ème mi-temps</string>
+    <string name="config_last_30_sec_warning">Alerte 30 dernières secondes</string>
+    <string name="display_0_to_30">0 à 30 min</string>
+    <string name="display_30_to_60">30 à 60 min</string>
+    <string name="setting_on">Actif</string>
+    <string name="setting_off">Inactif</string>
+    <string name="minutes_unit">min</string>
+    <string name="team_home_jersey">Maillot domicile</string>
+    <string name="team_guest_jersey">Maillot extérieur</string>
 </resources>

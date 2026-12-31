@@ -9,4 +9,20 @@
     <string name="language_english">Englisch</string>
     <string name="search_again">Erneut suchen</string>
     <string name="installed_desc">Installiert</string>
+    <string name="sync_to_watch">Einstellungen auf Uhr übertragen</string>
+    <string name="sync_success">Erfolgreich an Uhr übertragen!</string>
+    <string name="sync_failed">Keine verbundene Uhr gefunden oder Fehler beim Übertragen.</string>
+    <string name="config_tab">Konfiguration</string>
+    <string name="status_tab">Geräte</string>
+    <string name="config_half_duration">Halbzeit-Dauer</string>
+    <string name="config_halftime">Halbzeitpause</string>
+    <string name="config_second_half_display">2. Halbzeit Anzeige</string>
+    <string name="config_last_30_sec_warning">Letzte 30-Sekunden Warnung</string>
+    <string name="display_0_to_30">0 bis 30 Min</string>
+    <string name="display_30_to_60">30 bis 60 Min</string>
+    <string name="setting_on">An</string>
+    <string name="setting_off">Aus</string>
+    <string name="minutes_unit">Min</string>
+    <string name="team_home_jersey">Heim Trikot</string>
+    <string name="team_guest_jersey">Gast Trikot</string>
 </resources>

@@ -9,4 +9,20 @@
     <string name="language_english">Engelska</string>
     <string name="search_again">Sök igen</string>
     <string name="installed_desc">Installerad</string>
+    <string name="sync_to_watch">Synkronisera inställningar till klocka</string>
+    <string name="sync_success">Synkroniserat till klockan!</string>
+    <string name="sync_failed">Ingen ansluten klocka hittades eller synkronisering misslyckades.</string>
+    <string name="config_tab">Konfiguration</string>
+    <string name="status_tab">Enheter</string>
+    <string name="config_half_duration">Halvlekstid</string>
+    <string name="config_halftime">Halvtidspaus</string>
+    <string name="config_second_half_display">2:a halvlek visning</string>
+    <string name="config_last_30_sec_warning">Sista 30 sekunderna varning</string>
+    <string name="display_0_to_30">0 till 30 min</string>
+    <string name="display_30_to_60">30 till 60 min</string>
+    <string name="setting_on">På</string>
+    <string name="setting_off">Av</string>
+    <string name="minutes_unit">min</string>
+    <string name="team_home_jersey">Hemmatröja</string>
+    <string name="team_guest_jersey">Bortatröja</string>
 </resources>

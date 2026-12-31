@@ -248,6 +248,29 @@ class MatchViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun updateMatchState(newState: MatchState) {
+        spiel.matchState = newState
+        matchState = newState
+        if (newState == MatchState.HALF_TIME) {
+            spiel.stopWatch.stop()
+            spiel.breakStopWatch.start()
+            isRunning = spiel.breakStopWatch.isRunning
+            elapsedMillis = spiel.breakStopWatch.getTimeElapsed()
+        } else {
+            spiel.breakStopWatch.stop()
+            if (newState == MatchState.SECOND_HALF && spiel.stopWatch.getTimeElapsed() < halfMinutes * 60 * 1000L) {
+                if (secondHalfDisplayMode == "30_TO_60") {
+                    spiel.stopWatch.setElapsedMillis(halfMinutes * 60 * 1000L)
+                }
+            } else if (newState == MatchState.FIRST_HALF && spiel.stopWatch.getTimeElapsed() >= halfMinutes * 60 * 1000L) {
+                spiel.stopWatch.setElapsedMillis(0L)
+            }
+            isRunning = spiel.stopWatch.isRunning
+            elapsedMillis = spiel.stopWatch.getTimeElapsed()
+        }
+        updateTileAndComplication()
+    }
+
     fun startSecondHalf() {
         spiel.startSecondHalf(secondHalfDisplayMode, halfMinutes * 60 * 1000L)
         matchState = spiel.matchState

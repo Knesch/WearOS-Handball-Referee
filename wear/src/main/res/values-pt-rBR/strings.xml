@@ -40,4 +40,5 @@
     <string name="config_last_30_sec_warning">Aviso últimos 30 segundos</string>
     <string name="setting_on">Ligado</string>
     <string name="setting_off">Desligado</string>
+    <string name="dialog_state_select_title">Corrigir status da partida</string>
 </resources>

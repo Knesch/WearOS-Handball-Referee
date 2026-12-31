@@ -28,7 +28,9 @@ import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
 import androidx.wear.compose.foundation.lazy.ScalingLazyListState
@@ -58,6 +60,7 @@ fun MatchScreen(
 
     var showResetDialog by remember { mutableStateOf(value = false) }
     var showTimeAdjustDialog by remember { mutableStateOf(value = false) }
+    var showStateSelectDialog by remember { mutableStateOf(value = false) }
     var showMenu by remember { mutableStateOf(value = false) }
 
     // Reset Confirmation Dialog
@@ -97,6 +100,50 @@ fun MatchScreen(
         }
     )
 
+    // State Selection Dialog (Long press on state text)
+    AlertDialog(
+        visible = showStateSelectDialog,
+        onDismissRequest = { showStateSelectDialog = false },
+        title = { Text(stringResource(R.string.dialog_state_select_title)) }
+    ) {
+        item {
+            Button(
+                onClick = {
+                    viewModel.updateMatchState(MatchState.FIRST_HALF)
+                    showStateSelectDialog = false
+                },
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
+            ) {
+                Text(stringResource(R.string.state_first_half))
+            }
+        }
+        item {
+            Button(
+                onClick = {
+                    viewModel.updateMatchState(MatchState.HALF_TIME)
+                    showStateSelectDialog = false
+                },
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(containerColor = AmberHalftime)
+            ) {
+                Text(stringResource(R.string.state_halftime))
+            }
+        }
+        item {
+            Button(
+                onClick = {
+                    viewModel.updateMatchState(MatchState.SECOND_HALF)
+                    showStateSelectDialog = false
+                },
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
+            ) {
+                Text(stringResource(R.string.state_second_half))
+            }
+        }
+    }
+
     // Menu Dialog
     AlertDialog(
         visible = showMenu,
@@ -117,13 +164,20 @@ fun MatchScreen(
             item {
                 Button(
                     onClick = {
-                        viewModel.startHalftime()
+                        if (viewModel.halftimeMinutes == 0) {
+                            viewModel.startSecondHalf()
+                        } else {
+                            viewModel.startHalftime()
+                        }
                         showMenu = false
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(containerColor = AmberHalftime)
+                    colors = ButtonDefaults.buttonColors(containerColor = if (viewModel.halftimeMinutes == 0) MaterialTheme.colorScheme.primary else AmberHalftime)
                 ) {
-                    Text(stringResource(R.string.action_start_halftime))
+                    Text(
+                        if (viewModel.halftimeMinutes == 0) stringResource(R.string.action_start_second_half)
+                        else stringResource(R.string.action_start_halftime)
+                    )
                 }
             }
         } else if (viewModel.matchState == MatchState.HALF_TIME) {
@@ -174,25 +228,6 @@ fun MatchScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        // State Header
-        item {
-            val stateText = when (viewModel.matchState) {
-                MatchState.FIRST_HALF -> stringResource(R.string.state_first_half)
-                MatchState.HALF_TIME -> stringResource(R.string.state_halftime)
-                MatchState.SECOND_HALF -> stringResource(R.string.state_second_half)
-            }
-            Text(
-                text = stateText,
-                style = MaterialTheme.typography.labelSmall,
-                color = when (viewModel.matchState) {
-                    MatchState.FIRST_HALF -> MaterialTheme.colorScheme.primary
-                    MatchState.HALF_TIME -> AmberHalftime
-                    MatchState.SECOND_HALF -> MaterialTheme.colorScheme.secondary
-                },
-                modifier = Modifier.padding(top = 4.dp)
-            )
-        }
-
         // Stopwatch Display
         item {
             val minutes = (viewModel.elapsedMillis / 1000) / 60
@@ -202,7 +237,7 @@ fun MatchScreen(
                 style = MaterialTheme.typography.displayMedium,
                 color = if (viewModel.isRunning) GreenRunning else Color.White,
                 modifier = Modifier
-                    .padding(top = 2.dp)
+                    .padding(top = 12.dp)
                     .pointerInput(Unit) {
                         detectTapGestures(
                             onTap = {
@@ -220,7 +255,7 @@ fun MatchScreen(
             )
         }
 
-        // Score Display
+        // Score Display with State Text in small 2-line font between Heim and Gast (Long press opens state select dialog)
         item {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -242,12 +277,47 @@ fun MatchScreen(
                     }
                 )
 
-                Text(
-                    text = ":",
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(horizontal = 4.dp)
-                )
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                    modifier = Modifier
+                        .width(44.dp)
+                        .padding(horizontal = 1.dp)
+                        .pointerInput(Unit) {
+                            detectTapGestures(
+                                onLongPress = {
+                                    vibrateShort()
+                                    showStateSelectDialog = true
+                                }
+                            )
+                        }
+                ) {
+                    val stateText = when (viewModel.matchState) {
+                        MatchState.FIRST_HALF -> stringResource(R.string.state_first_half)
+                        MatchState.HALF_TIME -> stringResource(R.string.state_halftime)
+                        MatchState.SECOND_HALF -> stringResource(R.string.state_second_half)
+                    }
+                    Text(
+                        text = stateText,
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontSize = 9.sp,
+                            lineHeight = 10.sp
+                        ),
+                        color = when (viewModel.matchState) {
+                            MatchState.FIRST_HALF -> MaterialTheme.colorScheme.primary
+                            MatchState.HALF_TIME -> AmberHalftime
+                            MatchState.SECOND_HALF -> MaterialTheme.colorScheme.secondary
+                        },
+                        textAlign = TextAlign.Center,
+                        maxLines = 2,
+                        softWrap = true
+                    )
+                    Text(
+                        text = ":",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
 
                 ScoreColumn(
                     modifier = Modifier.weight(1f),
@@ -270,7 +340,7 @@ fun MatchScreen(
         item {
             Button(
                 onClick = { showMenu = true },
-                modifier = Modifier.padding(top = 4.dp)
+                modifier = Modifier.padding(top = 8.dp)
             ) {
                 Text(stringResource(R.string.menu_title))
             }
@@ -334,7 +404,7 @@ fun TimeAdjustDialog(
                     Text(
                         text = "%02d".format(optionIndex),
                         style = MaterialTheme.typography.displaySmall,
-                        color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                        color = if (isSelected) MaterialTheme.colorScheme.primary else Color.White.copy(alpha = 0.85f),
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                     )
                 }
@@ -342,7 +412,7 @@ fun TimeAdjustDialog(
                 Text(
                     text = ":",
                     style = MaterialTheme.typography.displaySmall,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = Color.White,
                     modifier = Modifier.padding(horizontal = 2.dp)
                 )
 
@@ -357,7 +427,7 @@ fun TimeAdjustDialog(
                     Text(
                         text = "%02d".format(optionIndex),
                         style = MaterialTheme.typography.displaySmall,
-                        color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                        color = if (isSelected) MaterialTheme.colorScheme.primary else Color.White.copy(alpha = 0.85f),
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                     )
                 }

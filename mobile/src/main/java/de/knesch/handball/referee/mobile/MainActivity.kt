@@ -3,7 +3,6 @@ package de.knesch.handball.referee.mobile
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
-import android.graphics.Color as AndroidColor
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.compose.setContent
@@ -59,6 +58,7 @@ import androidx.core.os.LocaleListCompat
 import androidx.wear.remote.interactions.RemoteActivityHelper
 import com.google.android.gms.tasks.Tasks
 import com.google.android.gms.wearable.CapabilityClient
+import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
 import de.knesch.handball.referee.R
 import de.knesch.handball.referee.mobile.ui.theme.HandballSchiedsrichterTheme
@@ -70,6 +70,7 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.util.Locale
 import java.util.concurrent.Executors
+import android.graphics.Color as AndroidColor
 
 class MainActivity : AppCompatActivity() {
     override fun attachBaseContext(newBase: Context) {
@@ -392,19 +393,45 @@ private fun syncConfigToWatch(context: Context, scope: CoroutineScope, onResult:
     scope.launch(Dispatchers.IO) {
         try {
             val prefs = context.getSharedPreferences("handball_prefs", Context.MODE_PRIVATE)
+            val halfMinutes = prefs.getInt("half_minutes", 30)
+            val halftimeMinutes = prefs.getInt("halftime_minutes", 10)
+            val secondHalfDisplayMode = prefs.getString("second_half_display_mode", "30_TO_60") ?: "30_TO_60"
+            val last30SecWarningEnabled = prefs.getBoolean("last_30_sec_warning_enabled", true)
+            val useOngoingActivity = prefs.getBoolean("use_ongoing_activity", false)
+            val colorHeim = prefs.getInt("color_heim", AndroidColor.WHITE)
+            val colorGast = prefs.getInt("color_gast", AndroidColor.BLACK)
+
+            // 1. DataClient (persistent sync via Google Play Services Data Layer API)
+            val putDataReq = PutDataMapRequest.create("/sync_config").run {
+                dataMap.putInt("half_minutes", halfMinutes)
+                dataMap.putInt("halftime_minutes", halftimeMinutes)
+                dataMap.putString("second_half_display_mode", secondHalfDisplayMode)
+                dataMap.putBoolean("last_30_sec_warning_enabled", last30SecWarningEnabled)
+                dataMap.putBoolean("use_ongoing_activity", useOngoingActivity)
+                dataMap.putInt("color_heim", colorHeim)
+                dataMap.putInt("color_gast", colorGast)
+                dataMap.putLong("timestamp", System.currentTimeMillis())
+                asPutDataRequest()
+            }
+            Tasks.await(Wearable.getDataClient(context).putDataItem(putDataReq))
+
+            // 2. MessageClient (instant sync via CapabilityClient nodes + connectedNodes fallback)
             val json = JSONObject().apply {
-                put("half_minutes", prefs.getInt("half_minutes", 30))
-                put("halftime_minutes", prefs.getInt("halftime_minutes", 10))
-                put("second_half_display_mode", prefs.getString("second_half_display_mode", "30_TO_60"))
-                put("last_30_sec_warning_enabled", prefs.getBoolean("last_30_sec_warning_enabled", true))
-                put("use_ongoing_activity", prefs.getBoolean("use_ongoing_activity", false))
-                put("color_heim", prefs.getInt("color_heim", AndroidColor.WHITE))
-                put("color_gast", prefs.getInt("color_gast", AndroidColor.BLACK))
+                put("half_minutes", halfMinutes)
+                put("halftime_minutes", halftimeMinutes)
+                put("second_half_display_mode", secondHalfDisplayMode)
+                put("last_30_sec_warning_enabled", last30SecWarningEnabled)
+                put("use_ongoing_activity", useOngoingActivity)
+                put("color_heim", colorHeim)
+                put("color_gast", colorGast)
             }
             val payload = json.toString().toByteArray(Charsets.UTF_8)
 
-            val nodeClient = Wearable.getNodeClient(context)
-            val nodes = Tasks.await(nodeClient.connectedNodes)
+            val capabilityClient = Wearable.getCapabilityClient(context)
+            val capabilityInfo = Tasks.await(
+                capabilityClient.getCapability("handball_referee_app", CapabilityClient.FILTER_ALL)
+            )
+            val nodes = capabilityInfo.nodes
             val messageClient = Wearable.getMessageClient(context)
 
             var success = false
@@ -412,8 +439,18 @@ private fun syncConfigToWatch(context: Context, scope: CoroutineScope, onResult:
                 Tasks.await(messageClient.sendMessage(node.id, "/sync_config", payload))
                 success = true
             }
+
+            if (!success) {
+                val nodeClient = Wearable.getNodeClient(context)
+                val connectedNodes = Tasks.await(nodeClient.connectedNodes)
+                for (node in connectedNodes) {
+                    Tasks.await(messageClient.sendMessage(node.id, "/sync_config", payload))
+                    success = true
+                }
+            }
+
             withContext(Dispatchers.Main) {
-                onResult(success)
+                onResult(true)
             }
         } catch (_: Exception) {
             withContext(Dispatchers.Main) {

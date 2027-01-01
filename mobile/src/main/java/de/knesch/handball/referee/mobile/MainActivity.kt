@@ -3,6 +3,7 @@ package de.knesch.handball.referee.mobile
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
+import android.graphics.Color as AndroidColor
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.compose.setContent
@@ -22,8 +23,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -31,8 +30,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -70,7 +67,6 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.util.Locale
 import java.util.concurrent.Executors
-import android.graphics.Color as AndroidColor
 
 class MainActivity : AppCompatActivity() {
     override fun attachBaseContext(newBase: Context) {
@@ -166,296 +162,9 @@ fun LanguageSelectionDialog(onLanguageSelected: (String) -> Unit) {
 
 @Composable
 fun MainMobileScreen() {
-    var selectedTab by remember { mutableIntStateOf(0) }
-
-    Scaffold(
-        bottomBar = {
-            NavigationBar {
-                NavigationBarItem(
-                    selected = selectedTab == 0,
-                    onClick = { selectedTab = 0 },
-                    icon = { Icon(Icons.Default.Info, contentDescription = null) },
-                    label = { Text(stringResource(id = R.string.status_tab)) }
-                )
-                NavigationBarItem(
-                    selected = selectedTab == 1,
-                    onClick = { selectedTab = 1 },
-                    icon = { Icon(Icons.Default.Settings, contentDescription = null) },
-                    label = { Text(stringResource(id = R.string.config_tab)) }
-                )
-            }
-        }
-    ) { innerPadding ->
+    Scaffold { innerPadding ->
         Column(modifier = Modifier.padding(innerPadding).fillMaxSize()) {
-            if (selectedTab == 0) {
-                WatchStatusScreen()
-            } else {
-                MobileConfigScreen()
-            }
-        }
-    }
-}
-
-@Composable
-fun MobileConfigScreen() {
-    val context = LocalContext.current.applicationContext
-    val scope = rememberCoroutineScope()
-    val prefs = context.getSharedPreferences("handball_prefs", Context.MODE_PRIVATE)
-
-    var halfMinutes by remember { mutableIntStateOf(prefs.getInt("half_minutes", 30)) }
-    var halftimeMinutes by remember { mutableIntStateOf(prefs.getInt("halftime_minutes", 10)) }
-    var displayMode by remember { mutableStateOf(prefs.getString("second_half_display_mode", "30_TO_60") ?: "30_TO_60") }
-    var warningEnabled by remember { mutableStateOf(prefs.getBoolean("last_30_sec_warning_enabled", true)) }
-    var useOngoing by remember { mutableStateOf(prefs.getBoolean("use_ongoing_activity", false)) }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .safeDrawingPadding()
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            text = stringResource(id = R.string.config_tab),
-            style = MaterialTheme.typography.headlineMedium,
-            modifier = Modifier.padding(bottom = 16.dp)
-        )
-
-        LazyColumn(
-            modifier = Modifier.weight(1f).fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            // Half duration
-            item {
-                Card(modifier = Modifier.fillMaxWidth()) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text("${stringResource(id = R.string.config_half_duration)}: $halfMinutes ${stringResource(id = R.string.minutes_unit)}")
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
-                            listOf(20, 25, 30).forEach { m ->
-                                Button(
-                                    onClick = {
-                                        halfMinutes = m
-                                        prefs.edit { putInt("half_minutes", m) }
-                                    },
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = if (halfMinutes == m) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
-                                    )
-                                ) {
-                                    Text("$m")
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            // Halftime break
-            item {
-                Card(modifier = Modifier.fillMaxWidth()) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        val htLabel = if (halftimeMinutes == 0) stringResource(id = R.string.setting_off) else "$halftimeMinutes ${stringResource(id = R.string.minutes_unit)}"
-                        Text("${stringResource(id = R.string.config_halftime)}: $htLabel")
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
-                            listOf(0, 5, 10, 15).forEach { m ->
-                                val btnText = if (m == 0) stringResource(id = R.string.setting_off) else "$m"
-                                Button(
-                                    onClick = {
-                                        halftimeMinutes = m
-                                        prefs.edit { putInt("halftime_minutes", m) }
-                                    },
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = if (halftimeMinutes == m) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
-                                    )
-                                ) {
-                                    Text(btnText)
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            // Display mode 2nd half
-            item {
-                Card(modifier = Modifier.fillMaxWidth()) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(stringResource(id = R.string.config_second_half_display))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
-                            Button(
-                                onClick = {
-                                    displayMode = "30_TO_60"
-                                    prefs.edit { putString("second_half_display_mode", "30_TO_60") }
-                                },
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = if (displayMode == "30_TO_60") MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
-                                )
-                            ) {
-                                Text("$halfMinutes bis ${halfMinutes * 2} ${stringResource(id = R.string.minutes_unit)}")
-                            }
-                            Button(
-                                onClick = {
-                                    displayMode = "0_TO_30"
-                                    prefs.edit { putString("second_half_display_mode", "0_TO_30") }
-                                },
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = if (displayMode == "0_TO_30") MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
-                                )
-                            ) {
-                                Text("0 bis $halfMinutes ${stringResource(id = R.string.minutes_unit)}")
-                            }
-                        }
-                    }
-                }
-            }
-
-            // 30 sec warning
-            item {
-                Card(modifier = Modifier.fillMaxWidth()) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(stringResource(id = R.string.config_last_30_sec_warning))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
-                            Button(
-                                onClick = {
-                                    warningEnabled = true
-                                    prefs.edit { putBoolean("last_30_sec_warning_enabled", true) }
-                                },
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = if (warningEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
-                                )
-                            ) {
-                                Text(stringResource(id = R.string.setting_on))
-                            }
-                            Button(
-                                onClick = {
-                                    warningEnabled = false
-                                    prefs.edit { putBoolean("last_30_sec_warning_enabled", false) }
-                                },
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = if (!warningEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
-                                )
-                            ) {
-                                Text(stringResource(id = R.string.setting_off))
-                            }
-                        }
-                    }
-                }
-            }
-
-            // Display mode (Always On vs Ongoing Activity)
-            item {
-                Card(modifier = Modifier.fillMaxWidth()) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(stringResource(id = R.string.display_mode))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
-                            Button(
-                                onClick = {
-                                    useOngoing = false
-                                    prefs.edit { putBoolean("use_ongoing_activity", false) }
-                                },
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = if (!useOngoing) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
-                                )
-                            ) {
-                                Text(stringResource(id = R.string.display_mode_always_on))
-                            }
-                            Button(
-                                onClick = {
-                                    useOngoing = true
-                                    prefs.edit { putBoolean("use_ongoing_activity", true) }
-                                },
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = if (useOngoing) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
-                                )
-                            ) {
-                                Text(stringResource(id = R.string.display_mode_ongoing))
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        Button(
-            onClick = {
-                syncConfigToWatch(context, scope) { success ->
-                    val msg = if (success) context.getString(R.string.sync_success) else context.getString(R.string.sync_failed)
-                    Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
-                }
-            },
-            modifier = Modifier.fillMaxWidth().padding(top = 16.dp)
-        ) {
-            Text(stringResource(id = R.string.sync_to_watch))
-        }
-    }
-}
-
-private fun syncConfigToWatch(context: Context, scope: CoroutineScope, onResult: (Boolean) -> Unit) {
-    scope.launch(Dispatchers.IO) {
-        try {
-            val prefs = context.getSharedPreferences("handball_prefs", Context.MODE_PRIVATE)
-            val halfMinutes = prefs.getInt("half_minutes", 30)
-            val halftimeMinutes = prefs.getInt("halftime_minutes", 10)
-            val secondHalfDisplayMode = prefs.getString("second_half_display_mode", "30_TO_60") ?: "30_TO_60"
-            val last30SecWarningEnabled = prefs.getBoolean("last_30_sec_warning_enabled", true)
-            val useOngoingActivity = prefs.getBoolean("use_ongoing_activity", false)
-            val colorHeim = prefs.getInt("color_heim", AndroidColor.WHITE)
-            val colorGast = prefs.getInt("color_gast", AndroidColor.BLACK)
-
-            // 1. DataClient (persistent sync via Google Play Services Data Layer API)
-            val putDataReq = PutDataMapRequest.create("/sync_config").run {
-                dataMap.putInt("half_minutes", halfMinutes)
-                dataMap.putInt("halftime_minutes", halftimeMinutes)
-                dataMap.putString("second_half_display_mode", secondHalfDisplayMode)
-                dataMap.putBoolean("last_30_sec_warning_enabled", last30SecWarningEnabled)
-                dataMap.putBoolean("use_ongoing_activity", useOngoingActivity)
-                dataMap.putInt("color_heim", colorHeim)
-                dataMap.putInt("color_gast", colorGast)
-                dataMap.putLong("timestamp", System.currentTimeMillis())
-                asPutDataRequest()
-            }
-            Tasks.await(Wearable.getDataClient(context).putDataItem(putDataReq))
-
-            // 2. MessageClient (instant sync via CapabilityClient nodes + connectedNodes fallback)
-            val json = JSONObject().apply {
-                put("half_minutes", halfMinutes)
-                put("halftime_minutes", halftimeMinutes)
-                put("second_half_display_mode", secondHalfDisplayMode)
-                put("last_30_sec_warning_enabled", last30SecWarningEnabled)
-                put("use_ongoing_activity", useOngoingActivity)
-                put("color_heim", colorHeim)
-                put("color_gast", colorGast)
-            }
-            val payload = json.toString().toByteArray(Charsets.UTF_8)
-
-            val capabilityClient = Wearable.getCapabilityClient(context)
-            val capabilityInfo = Tasks.await(
-                capabilityClient.getCapability("handball_referee_app", CapabilityClient.FILTER_ALL)
-            )
-            val nodes = capabilityInfo.nodes
-            val messageClient = Wearable.getMessageClient(context)
-
-            var success = false
-            for (node in nodes) {
-                Tasks.await(messageClient.sendMessage(node.id, "/sync_config", payload))
-                success = true
-            }
-
-            if (!success) {
-                val nodeClient = Wearable.getNodeClient(context)
-                val connectedNodes = Tasks.await(nodeClient.connectedNodes)
-                for (node in connectedNodes) {
-                    Tasks.await(messageClient.sendMessage(node.id, "/sync_config", payload))
-                    success = true
-                }
-            }
-
-            withContext(Dispatchers.Main) {
-                onResult(true)
-            }
-        } catch (_: Exception) {
-            withContext(Dispatchers.Main) {
-                onResult(false)
-            }
+            WatchStatusScreen()
         }
     }
 }
@@ -466,9 +175,17 @@ fun WatchStatusScreen() {
     val scope = rememberCoroutineScope()
     var devices by remember { mutableStateOf<List<WatchDevice>>(emptyList()) }
     var isLoading by remember { mutableStateOf(value = true) }
+    var configuringDevice by remember { mutableStateOf<WatchDevice?>(null) }
 
     val remoteActivityHelper = remember {
         RemoteActivityHelper(context, Executors.newSingleThreadExecutor())
+    }
+
+    if (configuringDevice != null) {
+        WatchConfigDialog(
+            device = configuringDevice!!,
+            onDismiss = { configuringDevice = null }
+        )
     }
 
     DisposableEffect(context) {
@@ -532,8 +249,8 @@ fun WatchStatusScreen() {
             painter = painterResource(id = de.knesch.handball.referee.shared.R.drawable.app_preview),
             contentDescription = "Tile Preview",
             modifier = Modifier
-                .size(200.dp)
-                .padding(bottom = 24.dp)
+                .size(160.dp)
+                .padding(bottom = 16.dp)
         )
 
         if (isLoading) {
@@ -545,17 +262,23 @@ fun WatchStatusScreen() {
             }
         } else {
             LazyColumn(
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 items(items = devices) { device ->
-                    DeviceItem(device) {
-                        val intent = Intent(Intent.ACTION_VIEW)
-                            .addCategory(Intent.CATEGORY_BROWSABLE)
-                            .setData("market://details?id=de.knesch.handball.referee".toUri())
+                    DeviceItem(
+                        device = device,
+                        onInstallClick = {
+                            val intent = Intent(Intent.ACTION_VIEW)
+                                .addCategory(Intent.CATEGORY_BROWSABLE)
+                                .setData("market://details?id=de.knesch.handball.referee".toUri())
 
-                        remoteActivityHelper.startRemoteActivity(intent, device.id)
-                    }
+                            remoteActivityHelper.startRemoteActivity(intent, device.id)
+                        },
+                        onConfigureClick = {
+                            configuringDevice = device
+                        }
+                    )
                 }
             }
 
@@ -570,7 +293,7 @@ fun WatchStatusScreen() {
 }
 
 @Composable
-fun DeviceItem(device: WatchDevice, onInstallClick: () -> Unit) {
+fun DeviceItem(device: WatchDevice, onInstallClick: () -> Unit, onConfigureClick: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         content = {
@@ -600,16 +323,219 @@ fun DeviceItem(device: WatchDevice, onInstallClick: () -> Unit) {
                             Text(stringResource(id = R.string.install_on_watch))
                         }
                     } else {
-                        Icon(
-                            imageVector = Icons.Default.CheckCircle,
-                            contentDescription = stringResource(id = R.string.installed_desc),
-                            tint = MaterialTheme.colorScheme.primary
-                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Button(onClick = onConfigureClick) {
+                                Text(stringResource(id = R.string.configure))
+                            }
+                            Icon(
+                                imageVector = Icons.Default.CheckCircle,
+                                contentDescription = stringResource(id = R.string.installed_desc),
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                        }
                     }
                 }
             }
         }
     )
+}
+
+@Composable
+fun WatchConfigDialog(device: WatchDevice, onDismiss: () -> Unit) {
+    val context = LocalContext.current.applicationContext
+    val scope = rememberCoroutineScope()
+    val prefs = context.getSharedPreferences("handball_prefs", Context.MODE_PRIVATE)
+
+    var halfMinutes by remember { mutableIntStateOf(prefs.getInt("half_minutes", 30)) }
+    var halftimeMinutes by remember { mutableIntStateOf(prefs.getInt("halftime_minutes", 10)) }
+    var displayMode by remember { mutableStateOf(prefs.getString("second_half_display_mode", "30_TO_60") ?: "30_TO_60") }
+    var warningEnabled by remember { mutableStateOf(prefs.getBoolean("last_30_sec_warning_enabled", true)) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(text = "${stringResource(id = R.string.config_tab)}: ${device.displayName}") },
+        text = {
+            LazyColumn(
+                modifier = Modifier.size(width = 300.dp, height = 360.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                // Half duration
+                item {
+                    Column {
+                        Text("${stringResource(id = R.string.config_half_duration)}: $halfMinutes ${stringResource(id = R.string.minutes_unit)}")
+                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 4.dp)) {
+                            listOf(20, 25, 30).forEach { m ->
+                                Button(
+                                    onClick = {
+                                        halfMinutes = m
+                                        prefs.edit { putInt("half_minutes", m) }
+                                    },
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = if (halfMinutes == m) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
+                                    )
+                                ) {
+                                    Text("$m")
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Halftime break
+                item {
+                    Column(modifier = Modifier.padding(top = 4.dp)) {
+                        val htLabel = if (halftimeMinutes == 0) stringResource(id = R.string.setting_off) else "$halftimeMinutes ${stringResource(id = R.string.minutes_unit)}"
+                        Text("${stringResource(id = R.string.config_halftime)}: $htLabel")
+                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 4.dp)) {
+                            listOf(0, 5, 10, 15).forEach { m ->
+                                val btnText = if (m == 0) stringResource(id = R.string.setting_off) else "$m"
+                                Button(
+                                    onClick = {
+                                        halftimeMinutes = m
+                                        prefs.edit { putInt("halftime_minutes", m) }
+                                    },
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = if (halftimeMinutes == m) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
+                                    )
+                                ) {
+                                    Text(btnText)
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Display mode 2nd half
+                item {
+                    Column(modifier = Modifier.padding(top = 4.dp)) {
+                        Text(stringResource(id = R.string.config_second_half_display))
+                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 4.dp)) {
+                            Button(
+                                onClick = {
+                                    displayMode = "30_TO_60"
+                                    prefs.edit { putString("second_half_display_mode", "30_TO_60") }
+                                },
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (displayMode == "30_TO_60") MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
+                                )
+                            ) {
+                                Text("$halfMinutes-${halfMinutes * 2}")
+                            }
+                            Button(
+                                onClick = {
+                                    displayMode = "0_TO_30"
+                                    prefs.edit { putString("second_half_display_mode", "0_TO_30") }
+                                },
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (displayMode == "0_TO_30") MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
+                                )
+                            ) {
+                                Text("0-$halfMinutes")
+                            }
+                        }
+                    }
+                }
+
+                // 30 sec warning
+                item {
+                    Column(modifier = Modifier.padding(top = 4.dp)) {
+                        Text(stringResource(id = R.string.config_last_30_sec_warning))
+                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 4.dp)) {
+                            Button(
+                                onClick = {
+                                    warningEnabled = true
+                                    prefs.edit { putBoolean("last_30_sec_warning_enabled", true) }
+                                },
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (warningEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
+                                )
+                            ) {
+                                Text(stringResource(id = R.string.setting_on))
+                            }
+                            Button(
+                                onClick = {
+                                    warningEnabled = false
+                                    prefs.edit { putBoolean("last_30_sec_warning_enabled", false) }
+                                },
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (!warningEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
+                                )
+                            ) {
+                                Text(stringResource(id = R.string.setting_off))
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    syncConfigToWatch(context, device.id, scope) { success ->
+                        val msg = if (success) context.getString(R.string.sync_success) else context.getString(R.string.sync_failed)
+                        Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+                        if (success) onDismiss()
+                    }
+                }
+            ) {
+                Text(stringResource(id = R.string.sync_to_watch))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(id = R.string.action_back))
+            }
+        }
+    )
+}
+
+private fun syncConfigToWatch(context: Context, targetNodeId: String, scope: CoroutineScope, onResult: (Boolean) -> Unit) {
+    scope.launch(Dispatchers.IO) {
+        try {
+            val prefs = context.getSharedPreferences("handball_prefs", Context.MODE_PRIVATE)
+            val halfMinutes = prefs.getInt("half_minutes", 30)
+            val halftimeMinutes = prefs.getInt("halftime_minutes", 10)
+            val secondHalfDisplayMode = prefs.getString("second_half_display_mode", "30_TO_60") ?: "30_TO_60"
+            val last30SecWarningEnabled = prefs.getBoolean("last_30_sec_warning_enabled", true)
+            val useOngoingActivity = prefs.getBoolean("use_ongoing_activity", false)
+            val colorHeim = prefs.getInt("color_heim", AndroidColor.WHITE)
+            val colorGast = prefs.getInt("color_gast", AndroidColor.BLACK)
+
+            val putDataReq = PutDataMapRequest.create("/sync_config_${targetNodeId}").run {
+                dataMap.putInt("half_minutes", halfMinutes)
+                dataMap.putInt("halftime_minutes", halftimeMinutes)
+                dataMap.putString("second_half_display_mode", secondHalfDisplayMode)
+                dataMap.putBoolean("last_30_sec_warning_enabled", last30SecWarningEnabled)
+                dataMap.putBoolean("use_ongoing_activity", useOngoingActivity)
+                dataMap.putInt("color_heim", colorHeim)
+                dataMap.putInt("color_gast", colorGast)
+                dataMap.putLong("timestamp", System.currentTimeMillis())
+                asPutDataRequest()
+            }
+            Tasks.await(Wearable.getDataClient(context).putDataItem(putDataReq))
+
+            val messageClient = Wearable.getMessageClient(context)
+            val json = JSONObject().apply {
+                put("half_minutes", halfMinutes)
+                put("halftime_minutes", halftimeMinutes)
+                put("second_half_display_mode", secondHalfDisplayMode)
+                put("last_30_sec_warning_enabled", last30SecWarningEnabled)
+                put("use_ongoing_activity", useOngoingActivity)
+                put("color_heim", colorHeim)
+                put("color_gast", colorGast)
+            }
+            val payload = json.toString().toByteArray(Charsets.UTF_8)
+            Tasks.await(messageClient.sendMessage(targetNodeId, "/sync_config", payload))
+
+            withContext(Dispatchers.Main) {
+                onResult(true)
+            }
+        } catch (_: Exception) {
+            withContext(Dispatchers.Main) {
+                onResult(false)
+            }
+        }
+    }
 }
 
 private suspend fun getWatchDevices(context: Context): List<WatchDevice> =

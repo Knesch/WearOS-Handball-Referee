@@ -1,5 +1,5 @@
 <resources>
-    <string name="install_on_watch">Instalar en reloj inteligente</string>
+    <string name="install_on_watch">Instalar en smartwatch</string>
     <string name="no_watches_found">No se encontraron relojes conectados.</string>
     <string name="refresh_list">Actualizar lista</string>
     <string name="app_installed">Instalado</string>
@@ -10,8 +10,8 @@
     <string name="search_again">Buscar de nuevo</string>
     <string name="installed_desc">Instalado</string>
     <string name="sync_to_watch">Sincronizar ajustes con el reloj</string>
-    <string name="sync_success">¡Sincronizado con el reloj!</string>
-    <string name="sync_failed">No se encontró reloj conectado o error de sincronización.</string>
+    <string name="sync_success">¡Sincronizado con éxito con el reloj!</string>
+    <string name="sync_failed">No se encontró reloj conectado o falló la sincronización.</string>
     <string name="config_tab">Configuración</string>
     <string name="status_tab">Dispositivos</string>
     <string name="config_half_duration">Duración de parte</string>
@@ -23,6 +23,15 @@
     <string name="setting_on">Activado</string>
     <string name="setting_off">Desactivado</string>
     <string name="minutes_unit">min</string>
-    <string name="team_home_jersey">Camiseta local</string>
-    <string name="team_guest_jersey">Camiseta visitante</string>
+    <string name="team_home_jersey">Camiseta Local</string>
+    <string name="team_guest_jersey">Camiseta Visitante</string>
+    <string name="display_mode">Modo de visualización</string>
+    <string name="display_mode_always_on">Siempre encendido</string>
+    <string name="display_mode_ongoing">Actividad en curso</string>
+    <string name="select_watch">Seleccionar reloj de destino</string>
+    <string name="sync_to_watch_target">Sincronizar ajustes con %1$s</string>
+    <string name="no_watch_selected">Por favor, seleccione un reloj primero.</string>
+    <string name="no_watches_configured">No hay relojes conectados.</string>
+    <string name="action_back">Volver</string>
+    <string name="configure">Configurar</string>
 </resources>

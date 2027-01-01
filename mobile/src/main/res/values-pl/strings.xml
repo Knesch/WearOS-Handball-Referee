@@ -9,9 +9,9 @@
     <string name="language_english">Angielski</string>
     <string name="search_again">Szukaj ponownie</string>
     <string name="installed_desc">Zainstalowano</string>
-    <string name="sync_to_watch">Synchronizuj ustawienia z zegarkiem</string>
+    <string name="sync_to_watch">Zsynchronizuj ustawienia z zegarkiem</string>
     <string name="sync_success">Pomyślnie zsynchronizowano z zegarkiem!</string>
-    <string name="sync_failed">Nie znaleziono połączonego zegarka lub błąd synchronizacji.</string>
+    <string name="sync_failed">Nie znaleziono połączonego zegarka lub synchronizacja nie powiodła się.</string>
     <string name="config_tab">Konfiguracja</string>
     <string name="status_tab">Urządzenia</string>
     <string name="config_half_duration">Czas połowy</string>
@@ -25,4 +25,13 @@
     <string name="minutes_unit">min</string>
     <string name="team_home_jersey">Koszulka gospodarzy</string>
     <string name="team_guest_jersey">Koszulka gości</string>
+    <string name="display_mode">Tryb wyświetlania</string>
+    <string name="display_mode_always_on">Zawsze włączony</string>
+    <string name="display_mode_ongoing">Bieżąca aktywność</string>
+    <string name="select_watch">Wybierz zegarek docelowy</string>
+    <string name="sync_to_watch_target">Zsynchronizuj ustawienia z %1$s</string>
+    <string name="no_watch_selected">Najpierw wybierz zegarek.</string>
+    <string name="no_watches_configured">Brak połączonych zegarków.</string>
+    <string name="action_back">Wstecz</string>
+    <string name="configure">Konfiguruj</string>
 </resources>

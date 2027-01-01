@@ -11,7 +11,7 @@
     <string name="installed_desc">Installeret</string>
     <string name="sync_to_watch">Synkroniser indstillinger til ur</string>
     <string name="sync_success">Synkroniseret til ur!</string>
-    <string name="sync_failed">Ingen tilsluttet ur fundet eller synkronisering mislykkedes.</string>
+    <string name="sync_failed">Intet tilsluttet ur fundet eller synkronisering fejlede.</string>
     <string name="config_tab">Konfiguration</string>
     <string name="status_tab">Enheder</string>
     <string name="config_half_duration">Halvlegslængde</string>
@@ -23,6 +23,15 @@
     <string name="setting_on">Til</string>
     <string name="setting_off">Fra</string>
     <string name="minutes_unit">min</string>
-    <string name="team_home_jersey">Hjemme trøje</string>
-    <string name="team_guest_jersey">Ude trøje</string>
+    <string name="team_home_jersey">Hjemmebane trøje</string>
+    <string name="team_guest_jersey">Udebane trøje</string>
+    <string name="display_mode">Visningstilstand</string>
+    <string name="display_mode_always_on">Altid tændt</string>
+    <string name="display_mode_ongoing">Igangværende aktivitet</string>
+    <string name="select_watch">Vælg målur</string>
+    <string name="sync_to_watch_target">Synkroniser indstillinger til %1$s</string>
+    <string name="no_watch_selected">Vælg venligst et ur først.</string>
+    <string name="no_watches_configured">Ingen ure tilsluttet.</string>
+    <string name="action_back">Tilbage</string>
+    <string name="configure">Konfigurer</string>
 </resources>

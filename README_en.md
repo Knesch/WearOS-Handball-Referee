@@ -39,8 +39,3 @@ This app is used for counting goals and stopping time on a Wear OS watch.
 | **Long press on goal half** | Subtract goal (-1) |
 | **Menu -> Next Phase** | Switch to half-time break / 2nd half |
 | **Menu -> Reset** | Clear everything |
-
-## Unit Tests
-```bash
-./gradlew test
-```

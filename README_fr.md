@@ -1,6 +1,6 @@
 # Arbitre de Handball (Wear OS)
 
-Cette application sert à compter les buts et chronométrer les matchs sur une montre Wear OS.
+Application pour compter les buts et chronométrer les matchs sur Wear OS.
 
 ## Fonctionnalités (Wear OS App)
 
@@ -35,8 +35,3 @@ Cette application sert à compter les buts et chronométrer les matchs sur une m
 | **Appui long sur la moitié** | Retirer un but (-1) |
 | **Menu -> Phase suivante** | Passer à la mi-temps / 2ème mi-temps |
 | **Menu -> Réinitialiser** | Tout effacer |
-
-## Tests unitaires
-```bash
-./gradlew test
-```

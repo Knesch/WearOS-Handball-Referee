@@ -1,6 +1,6 @@
 # Árbitro de Balonmano (Wear OS)
 
-Esta aplicación se utiliza para contar goles y cronometrar partidos en un reloj Wear OS.
+Aplicación para contar goles y cronometrar partidos en relojes Wear OS.
 
 ## Funciones (Wear OS App)
 
@@ -36,8 +36,3 @@ Esta aplicación se utiliza para contar goles y cronometrar partidos en un reloj
 | **Mantener presionado mitad** | Restar gol (-1) |
 | **Menú -> Siguiente fase** | Cambiar a descanso / 2.ª parte |
 | **Menú -> Restablecer** | Borrar todo |
-
-## Pruebas unitarias
-```bash
-./gradlew test
-```

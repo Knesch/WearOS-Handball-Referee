@@ -34,8 +34,3 @@ Ova aplikacija služi za brojanje golova i mjerenje vremena na Wear OS satovima.
 | **Dugo držanje polovice** | Oduzmi gol (-1) |
 | **Izbornik -> Sljedeća faza** | Prijelaz na pauzu / 2. poluvrijeme |
 | **Izbornik -> Reset** | Očisti sve |
-
-## Unit Testovi
-```bash
-./gradlew test
-```

@@ -34,8 +34,3 @@ Denna app används för att räkna mål och ta tid på en Wear OS-klokka.
 | **Långt tryck på målhalva** | Dra av mål (-1) |
 | **Meny -> Nästa fas** | Byt till paus / 2:a halvlek |
 | **Meny -> Återställ** | Rensa allt |
-
-## Enhetstester
-```bash
-./gradlew test
-```

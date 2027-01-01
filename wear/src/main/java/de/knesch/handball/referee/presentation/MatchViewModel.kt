@@ -4,6 +4,8 @@ import android.app.Application
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color as AndroidColor
+import android.content.SharedPreferences
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.util.Log
@@ -18,12 +20,16 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.wear.tiles.TileService
 import androidx.wear.watchface.complications.datasource.ComplicationDataSourceUpdateRequester
+import com.google.android.gms.tasks.Tasks
+import com.google.android.gms.wearable.DataMapItem
+import com.google.android.gms.wearable.Wearable
 import de.knesch.handball.referee.service.MainComplicationService
 import de.knesch.handball.referee.service.MainTileService
 import de.knesch.handball.referee.service.MatchRepository
 import de.knesch.handball.referee.service.MatchService
 import de.knesch.handball.referee.service.MatchState
 import de.knesch.handball.referee.service.TimeComplicationService
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -44,8 +50,8 @@ class MatchViewModel(application: Application) : AndroidViewModel(application) {
     var isRunning by mutableStateOf(spiel.stopWatch.isRunning)
         private set
 
-    var colorHeim by mutableStateOf(Color.Black)
-    var colorGast by mutableStateOf(Color.Black)
+    var colorHeim by mutableStateOf(Color(prefs.getInt("color_heim", AndroidColor.WHITE)))
+    var colorGast by mutableStateOf(Color(prefs.getInt("color_gast", AndroidColor.BLACK)))
 
     var useOngoingActivity by mutableStateOf(
         prefs.getBoolean("use_ongoing_activity", false),
@@ -62,6 +68,18 @@ class MatchViewModel(application: Application) : AndroidViewModel(application) {
 
     var hasTriggered30SecWarning = false
         private set
+
+    private val preferenceChangeListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        when (key) {
+            "half_minutes" -> halfMinutes = prefs.getInt("half_minutes", 30)
+            "halftime_minutes" -> halftimeMinutes = prefs.getInt("halftime_minutes", 10)
+            "second_half_display_mode" -> secondHalfDisplayMode = prefs.getString("second_half_display_mode", "30_TO_60") ?: "30_TO_60"
+            "last_30_sec_warning_enabled" -> last30SecWarningEnabled = prefs.getBoolean("last_30_sec_warning_enabled", true)
+            "use_ongoing_activity" -> useOngoingActivity = prefs.getBoolean("use_ongoing_activity", false)
+            "color_heim" -> colorHeim = Color(prefs.getInt("color_heim", AndroidColor.WHITE))
+            "color_gast" -> colorGast = Color(prefs.getInt("color_gast", AndroidColor.BLACK))
+        }
+    }
 
     fun updateHalfMinutes(minutes: Int) {
         halfMinutes = minutes.coerceIn(1, 90)
@@ -126,6 +144,42 @@ class MatchViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     init {
+        prefs.registerOnSharedPreferenceChangeListener(preferenceChangeListener)
+
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val dataClient = Wearable.getDataClient(getApplication())
+                val dataItems = Tasks.await(dataClient.getDataItems())
+                for (item in dataItems) {
+                    if (item.uri.path?.startsWith("/sync_config") == true) {
+                        val dataMapItem = DataMapItem.fromDataItem(item)
+                        val dataMap = dataMapItem.dataMap
+                        val hm = dataMap.getInt("half_minutes", -1)
+                        if (hm > 0) {
+                            halfMinutes = hm
+                            halftimeMinutes = dataMap.getInt("halftime_minutes", 10)
+                            secondHalfDisplayMode = dataMap.getString("second_half_display_mode") ?: "30_TO_60"
+                            last30SecWarningEnabled = dataMap.getBoolean("last_30_sec_warning_enabled", true)
+                            useOngoingActivity = dataMap.getBoolean("use_ongoing_activity", false)
+                            colorHeim = Color(dataMap.getInt("color_heim", AndroidColor.WHITE))
+                            colorGast = Color(dataMap.getInt("color_gast", AndroidColor.BLACK))
+
+                            val p = getApplication<Application>().getSharedPreferences("handball_prefs", Context.MODE_PRIVATE)
+                            p.edit {
+                                putInt("half_minutes", hm)
+                                putInt("halftime_minutes", halftimeMinutes)
+                                putString("second_half_display_mode", secondHalfDisplayMode)
+                                putBoolean("last_30_sec_warning_enabled", last30SecWarningEnabled)
+                                putBoolean("use_ongoing_activity", useOngoingActivity)
+                                putInt("color_heim", dataMap.getInt("color_heim", AndroidColor.WHITE))
+                                putInt("color_gast", dataMap.getInt("color_gast", AndroidColor.BLACK))
+                            }
+                        }
+                    }
+                }
+            } catch (_: Exception) {}
+        }
+
         viewModelScope.launch {
             while (isActive) {
                 if (matchState == MatchState.HALF_TIME) {
@@ -161,6 +215,10 @@ class MatchViewModel(application: Application) : AndroidViewModel(application) {
                 delay(100.milliseconds)
             }
         }
+    }
+
+    override fun onCleared() {
+        prefs.unregisterOnSharedPreferenceChangeListener(preferenceChangeListener)
     }
 
     private fun triggerDistinctVibration() {

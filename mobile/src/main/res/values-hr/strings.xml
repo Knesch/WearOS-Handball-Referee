@@ -1,7 +1,7 @@
 <resources>
     <string name="install_on_watch">Instaliraj na pametni sat</string>
     <string name="no_watches_found">Nema pronađenih povezanih satova.</string>
-    <string name="refresh_list">Osvježi popis</string>
+    <string name="refresh_list">Osvježi listu</string>
     <string name="app_installed">Instalirano</string>
     <string name="app_not_installed">Nije instalirano</string>
     <string name="choose_language">Odaberi jezik</string>
@@ -9,9 +9,9 @@
     <string name="language_english">Engleski</string>
     <string name="search_again">Traži ponovno</string>
     <string name="installed_desc">Instalirano</string>
-    <string name="sync_to_watch">Sinkroniziraj postavke s satom</string>
+    <string name="sync_to_watch">Sinkroniziraj postavke sa satom</string>
     <string name="sync_success">Uspješno sinkronizirano sa satom!</string>
-    <string name="sync_failed">Nema povezanog sata ili neuspješna sinkronizacija.</string>
+    <string name="sync_failed">Sat nije pronađen ili je sinkronizacija neuspješna.</string>
     <string name="config_tab">Konfiguracija</string>
     <string name="status_tab">Uređaji</string>
     <string name="config_half_duration">Trajanje poluvremena</string>
@@ -25,4 +25,13 @@
     <string name="minutes_unit">min</string>
     <string name="team_home_jersey">Domaći dres</string>
     <string name="team_guest_jersey">Gostujući dres</string>
+    <string name="display_mode">Način prikaza</string>
+    <string name="display_mode_always_on">Uvijek uključeno</string>
+    <string name="display_mode_ongoing">Tijek aktivnosti</string>
+    <string name="select_watch">Odaberi ciljni sat</string>
+    <string name="sync_to_watch_target">Sinkroniziraj postavke s %1$s</string>
+    <string name="no_watch_selected">Molimo prvo odaberite sat.</string>
+    <string name="no_watches_configured">Nema povezanih satova.</string>
+    <string name="action_back">Natrag</string>
+    <string name="configure">Konfiguriraj</string>
 </resources>

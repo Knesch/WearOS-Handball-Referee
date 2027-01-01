@@ -25,7 +25,13 @@
     <string name="minutes_unit">Min</string>
     <string name="team_home_jersey">Heim Trikot</string>
     <string name="team_guest_jersey">Gast Trikot</string>
-    <string name="display_mode" translatable="false">Anzeigemodus</string>
-    <string name="display_mode_always_on" translatable="false">Always On</string>
-    <string name="display_mode_ongoing" translatable="false">Ongoing Activity</string>
+    <string name="display_mode">Anzeigemodus</string>
+    <string name="display_mode_always_on">Always On</string>
+    <string name="display_mode_ongoing">Ongoing Activity</string>
+    <string name="select_watch">Ziel-Uhr auswählen</string>
+    <string name="sync_to_watch_target">Einstellungen an %1$s übertragen</string>
+    <string name="no_watch_selected">Bitte wähle zuerst eine Uhr aus.</string>
+    <string name="no_watches_configured">Keine Uhren verbunden.</string>
+    <string name="action_back">Zurück</string>
+    <string name="configure">Konfigurieren</string>
 </resources>

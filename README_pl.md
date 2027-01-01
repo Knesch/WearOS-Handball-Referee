@@ -34,8 +34,3 @@ Ta aplikacja służy do liczenia bramek i mierzenia czasu na zegarku Wear OS.
 | **Przytrzymanie połowy** | Odejmij bramkę (-1) |
 | **Menu -> Następna faza** | Przejście do przerwy / 2. połowy |
 | **Menu -> Reset** | Wyczyszczenie wszystkiego |
-
-## Testy jednostkowe
-```bash
-./gradlew test
-```

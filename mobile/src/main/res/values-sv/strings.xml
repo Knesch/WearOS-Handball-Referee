@@ -3,15 +3,15 @@
     <string name="no_watches_found">Inga anslutna klockor hittades.</string>
     <string name="refresh_list">Uppdatera lista</string>
     <string name="app_installed">Installerad</string>
-    <string name="app_not_installed">Inte installerad</string>
+    <string name="app_not_installed">Ej installerad</string>
     <string name="choose_language">Välj språk</string>
     <string name="language_german">Tyska</string>
     <string name="language_english">Engelska</string>
     <string name="search_again">Sök igen</string>
     <string name="installed_desc">Installerad</string>
     <string name="sync_to_watch">Synkronisera inställningar till klocka</string>
-    <string name="sync_success">Synkroniserat till klockan!</string>
-    <string name="sync_failed">Ingen ansluten klocka hittades eller synkronisering misslyckades.</string>
+    <string name="sync_success">Synkroniserat med klockan!</string>
+    <string name="sync_failed">Ingen ansluten klocka hittades eller synk misslyckades.</string>
     <string name="config_tab">Konfiguration</string>
     <string name="status_tab">Enheter</string>
     <string name="config_half_duration">Halvlekstid</string>
@@ -25,4 +25,13 @@
     <string name="minutes_unit">min</string>
     <string name="team_home_jersey">Hemmatröja</string>
     <string name="team_guest_jersey">Bortatröja</string>
+    <string name="display_mode">Visningsläge</string>
+    <string name="display_mode_always_on">Alltid på</string>
+    <string name="display_mode_ongoing">Pågående aktivitet</string>
+    <string name="select_watch">Välj målklocka</string>
+    <string name="sync_to_watch_target">Synkronisera inställningar till %1$s</string>
+    <string name="no_watch_selected">Välj en klocka först.</string>
+    <string name="no_watches_configured">Inga klockor anslutna.</string>
+    <string name="action_back">Tillbaka</string>
+    <string name="configure">Konfigurera</string>
 </resources>

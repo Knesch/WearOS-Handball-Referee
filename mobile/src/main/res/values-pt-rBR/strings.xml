@@ -23,6 +23,15 @@
     <string name="setting_on">Ligado</string>
     <string name="setting_off">Desligado</string>
     <string name="minutes_unit">min</string>
-    <string name="team_home_jersey">Uniforme casa</string>
-    <string name="team_guest_jersey">Uniforme visitante</string>
+    <string name="team_home_jersey">Uniforme Casa</string>
+    <string name="team_guest_jersey">Uniforme Visitante</string>
+    <string name="display_mode">Modo de exibição</string>
+    <string name="display_mode_always_on">Sempre ligado</string>
+    <string name="display_mode_ongoing">Atividade em andamento</string>
+    <string name="select_watch">Selecionar relógio de destino</string>
+    <string name="sync_to_watch_target">Sincronizar configurações com %1$s</string>
+    <string name="no_watch_selected">Por favor, selecione um relógio primeiro.</string>
+    <string name="no_watches_configured">Nenhum relógio conectado.</string>
+    <string name="action_back">Voltar</string>
+    <string name="configure">Configurar</string>
 </resources>

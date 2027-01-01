@@ -1,6 +1,6 @@
 # Árbitro de Andebol (Wear OS)
 
-Este aplicativo é usado para contagem de gols e cronometragem em relógios Wear OS.
+Aplicativo para contagem de gols e cronometragem em relógios Wear OS.
 
 ## Recursos (Wear OS App)
 
@@ -34,8 +34,3 @@ Este aplicativo é usado para contagem de gols e cronometragem em relógios Wear
 | **Toque longo na metade** | Subtrair gol (-1) |
 | **Menu -> Próxima fase** | Mudar para intervalo / 2º tempo |
 | **Menu -> Redefinir** | Limpar tudo |
-
-## Testes unitários
-```bash
-./gradlew test
-```

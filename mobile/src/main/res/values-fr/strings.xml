@@ -1,5 +1,5 @@
 <resources>
-    <string name="install_on_watch">Installer sur la montre connectée</string>
+    <string name="install_on_watch">Installer sur la montre</string>
     <string name="no_watches_found">Aucune montre connectée trouvée.</string>
     <string name="refresh_list">Actualiser la liste</string>
     <string name="app_installed">Installé</string>
@@ -9,8 +9,8 @@
     <string name="language_english">Anglais</string>
     <string name="search_again">Rechercher à nouveau</string>
     <string name="installed_desc">Installé</string>
-    <string name="sync_to_watch">Synchroniser les réglages avec la montre</string>
-    <string name="sync_success">Synchronisé avec succès !</string>
+    <string name="sync_to_watch">Synchroniser les réglages vers la montre</string>
+    <string name="sync_success">Synchronisé avec succès vers la montre !</string>
     <string name="sync_failed">Aucune montre connectée ou échec de synchronisation.</string>
     <string name="config_tab">Configuration</string>
     <string name="status_tab">Appareils</string>
@@ -23,6 +23,15 @@
     <string name="setting_on">Actif</string>
     <string name="setting_off">Inactif</string>
     <string name="minutes_unit">min</string>
-    <string name="team_home_jersey">Maillot domicile</string>
-    <string name="team_guest_jersey">Maillot extérieur</string>
+    <string name="team_home_jersey">Maillot Domicile</string>
+    <string name="team_guest_jersey">Maillot Extérieur</string>
+    <string name="display_mode">Mode d\'affichage</string>
+    <string name="display_mode_always_on">Toujours activé</string>
+    <string name="display_mode_ongoing">Activité en cours</string>
+    <string name="select_watch">Sélectionner la montre cible</string>
+    <string name="sync_to_watch_target">Synchroniser les réglages vers %1$s</string>
+    <string name="no_watch_selected">Veuillez d\'abord sélectionner une montre.</string>
+    <string name="no_watches_configured">Aucune montre connectée.</string>
+    <string name="action_back">Retour</string>
+    <string name="configure">Configurer</string>
 </resources>

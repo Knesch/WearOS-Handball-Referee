@@ -25,4 +25,13 @@
     <string name="minutes_unit">min</string>
     <string name="team_home_jersey">Home Jersey</string>
     <string name="team_guest_jersey">Guest Jersey</string>
+    <string name="display_mode">Display Mode</string>
+    <string name="display_mode_always_on">Always On</string>
+    <string name="display_mode_ongoing">Ongoing Activity</string>
+    <string name="select_watch">Select Target Watch</string>
+    <string name="sync_to_watch_target">Sync settings to %1$s</string>
+    <string name="no_watch_selected">Please select a watch first.</string>
+    <string name="no_watches_configured">No watches connected.</string>
+    <string name="action_back">Back</string>
+    <string name="configure">Configure</string>
 </resources>

@@ -7,11 +7,11 @@
     <string name="choose_language">Velg språk</string>
     <string name="language_german">Tysk</string>
     <string name="language_english">Engelsk</string>
-    <string name="search_again">Søk på nytt</string>
+    <string name="search_again">Søk igjen</string>
     <string name="installed_desc">Installert</string>
     <string name="sync_to_watch">Synkroniser innstillinger til klokke</string>
-    <string name="sync_success">Synkronisert til klokken!</string>
-    <string name="sync_failed">Ingen tilkoblet klokke funnet eller synkronisering mislyktes.</string>
+    <string name="sync_success">Synkronisert til klokke!</string>
+    <string name="sync_failed">Ingen tilkoblet klokke funnet eller synkronisering feilet.</string>
     <string name="config_tab">Konfigurasjon</string>
     <string name="status_tab">Enheter</string>
     <string name="config_half_duration">Omgangsvarighet</string>
@@ -25,4 +25,13 @@
     <string name="minutes_unit">min</string>
     <string name="team_home_jersey">Hjemmedrakt</string>
     <string name="team_guest_jersey">Bortedrakt</string>
+    <string name="display_mode">Visningsmodus</string>
+    <string name="display_mode_always_on">Alltid på</string>
+    <string name="display_mode_ongoing">Pågående aktivitet</string>
+    <string name="select_watch">Velg målutstyr</string>
+    <string name="sync_to_watch_target">Synkroniser innstillinger til %1$s</string>
+    <string name="no_watch_selected">Vennligst velg en klokke først.</string>
+    <string name="no_watches_configured">Ingen klokker tilkoblet.</string>
+    <string name="action_back">Tilbake</string>
+    <string name="configure">Konfigurer</string>
 </resources>

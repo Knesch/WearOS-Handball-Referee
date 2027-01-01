@@ -34,8 +34,3 @@ Denne appen brukes til å telle mål og stoppe tiden på en Wear OS-klokke.
 | **Langt trykk på målhalvdel** | Trekk fra mål (-1) |
 | **Meny -> Neste fase** | Bytt til pause / 2. omgang |
 | **Meny -> Nullstill** | Slett alt |
-
-## Enhetstester
-```bash
-./gradlew test
-```
